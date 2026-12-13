@@ -109,6 +109,30 @@ section.divider .notes{color:#4a3b00}
 .src{margin-top:16px;font-size:13px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);padding-top:8px}
 .src b{color:var(--navy)}
 .src a{color:var(--navy2);margin-right:4px}
+/* multiple choice */
+.mcq{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:12px}
+.mcq>p{margin:0 0 10px;font-weight:700;font-size:clamp(16px,1.4vw,20px)}
+.mcq>p .n{color:var(--yellow);margin-right:6px}
+.mcq ol{display:none}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:#f8fafd;border-radius:10px;padding:9px 12px;font:inherit;font-size:clamp(14px,1.2vw,17px);cursor:pointer;color:var(--ink);transition:all .2s}
+.opt:hover{border-color:var(--navy2);background:#eef3fc}
+.opt .L{flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
+.mcq.done .opt{cursor:default}
+.mcq.done .opt:hover{border-color:var(--line);background:#f8fafd}
+.opt.right{border-color:var(--green)!important;background:#e6f6ec!important}
+.opt.right .L{background:var(--green)}
+.opt.wrong{border-color:var(--red)!important;background:#fdeaea!important;animation:shake .35s}
+.opt.wrong .L{background:var(--red)}
+.mcq.done .opt:not(.right):not(.wrong){opacity:.55}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.mcq .why{display:none;margin-top:10px;padding:8px 12px;border-radius:8px;background:#f2f7f3;font-size:clamp(14px,1.2vw,17px)}
+.mcq.done .why{display:block}
+.mcq .why b.ok{color:var(--green)} .mcq .why b.no{color:var(--red)}
+.mcqbar{display:flex;align-items:center;gap:12px;margin:-6px 0 14px;flex-wrap:wrap}
+.mcqbar .sc{background:var(--navy);color:var(--yellow);font-weight:800;border-radius:99px;padding:5px 14px;font-size:15px}
+.mcqbar button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
+.mcqbar .msg{font-weight:700;color:var(--green)}
 /* step reveal */
 [data-step]{opacity:0;transform:translateY(14px) scale(.97);transition:opacity .55s ease,transform .55s ease,box-shadow .4s}
 [data-step].shown{opacity:1;transform:none}
@@ -372,20 +396,42 @@ Use Singapore context, SGD and British spelling.</div>
 <section class="slide" data-title="Quick-fire: which benefit?">
  <span class="tag">Game · 5 min</span>
  <h2>Quick-fire: which benefit is it?</h2>
- <p class="lead">Shout it out, then click to check.</p>
- <div class="q"><span class="hint">click to reveal</span><div class="qq">An AI reads 300 guest reviews and tells management which complaints to fix first.</div><div class="a">Improve decision-making</div></div>
- <div class="q"><span class="hint">click to reveal</span><div class="qq">The venue launches a "design your own heritage wedding" AI planner as a paid add-on.</div><div class="a">Create new products</div></div>
- <div class="q"><span class="hint">click to reveal</span><div class="qq">A WhatsApp bot answers "Is there parking?" so the events team can call hot leads.</div><div class="a">Free workers for creativity</div></div>
- <div class="q"><span class="hint">click to reveal</span><div class="qq">AI forecasts F&amp;B quantities per event to cut food waste and cost.</div><div class="a">Optimize internal operations</div></div>
- <div class="q"><span class="hint">click to reveal</span><div class="qq">Event clients get an AI-generated 3D walkthrough of their set-up before booking.</div><div class="a">Enhance product features</div></div>
+ <div class="mcq" data-a="C"><p>An AI reads 300 guest reviews and tells management which complaints to fix first.</p>
+  <ol><li>Create new products</li><li>Enhance product features</li><li>Improve decision-making</li><li>Free workers for creativity</li></ol>
+  <div class="why">The AI turns data into a clearer choice for managers.</div></div>
+ <div class="mcq" data-a="A"><p>The venue launches a "design your own heritage wedding" AI planner as a paid add-on.</p>
+  <ol><li>Create new products</li><li>Optimize internal operations</li><li>Improve decision-making</li><li>Free workers for creativity</li></ol>
+  <div class="why">It's a brand-new offering customers pay for.</div></div>
+ <div class="mcq" data-a="D"><p>A WhatsApp bot answers "Is there parking?" so the events team can call hot leads.</p>
+  <ol><li>Enhance product features</li><li>Create new products</li><li>Optimize internal operations</li><li>Free workers for creativity</li></ol>
+  <div class="why">The bot takes the routine questions, so people can do higher-value work (like Klarna's assistant).</div></div>
+ <div class="mcq" data-a="B"><p>AI forecasts F&amp;B quantities per event to cut food waste and cost.</p>
+  <ol><li>Improve decision-making</li><li>Optimize internal operations</li><li>Create new products</li><li>Enhance product features</li></ol>
+  <div class="why">It makes an internal process cheaper and more efficient (like Amazon's warehouse robots). "Improve decision-making" is a fair debate point too!</div></div>
+ <div class="mcq" data-a="A"><p>Event clients get an AI-generated 3D walkthrough of their set-up before booking.</p>
+  <ol><li>Enhance product features</li><li>Free workers for creativity</li><li>Optimize internal operations</li><li>Improve decision-making</li></ol>
+  <div class="why">It adds a new capability to the existing product, the venue booking (like Tesla Autopilot).</div></div>
+ <div class="notes">Groups shout a letter first, then one volunteer clicks. Q4 is deliberately debatable, so use it to spark discussion.</div>
 </section>
 
 <section class="slide" data-title="Checkpoint 1">
  <span class="tag">✅ Checkpoint 1</span>
  <h2>Checkpoint 1: can you recall?</h2>
- <div class="q"><span class="hint">click to reveal</span><div class="qq">Name the 5 applications of Generative AI technologies.</div><div class="a">Text generation · Image creation · Code writing · Summarization · Translation</div></div>
- <div class="q"><span class="hint">click to reveal</span><div class="qq">List the 5 business benefits of AI innovation.</div><div class="a">Enhance product features · Optimize internal operations · Improve decision-making · Create new products · Free workers for creativity</div></div>
- <div class="q"><span class="hint">click to reveal</span><div class="qq">Give one real-world example used in the course for "Optimize internal operations".</div><div class="a">AI robots in Amazon warehouses streamline logistics and reduce errors and costs.</div></div>
+ <div class="mcq" data-a="C"><p>Which is NOT one of the 5 applications of Generative AI technologies?</p>
+  <ol><li>Code writing</li><li>Translation</li><li>Data storage</li><li>Summarization</li></ol>
+  <div class="why">The 5 are Text generation, Image creation, Code writing, Summarization and Translation.</div></div>
+ <div class="mcq" data-a="B"><p>"AI robots in Amazon warehouses streamline logistics and reduce errors and costs" is an example of…</p>
+  <ol><li>Create new products</li><li>Optimize internal operations</li><li>Enhance product features</li><li>Improve decision-making</li></ol>
+  <div class="why">This is the Learner's Guide example for Optimize internal operations.</div></div>
+ <div class="mcq" data-a="D"><p>"AI chatbots handle routine tasks, allowing employees to focus on complex interactions" is which benefit?</p>
+  <ol><li>Optimize internal operations</li><li>Enhance product features</li><li>Create new products</li><li>Free workers for creativity</li></ol>
+  <div class="why">Free workers for creativity.</div></div>
+ <div class="mcq" data-a="A"><p>Which came first on the AI timeline?</p>
+  <ol><li>Artificial Intelligence (1950s)</li><li>Machine Learning</li><li>Deep Learning</li><li>Generative AI</li></ol>
+  <div class="why">AI dates from the 1950s (Dartmouth, 1956). Machine Learning and Deep Learning took off in the 2010s, and Generative AI in the 2020s.</div></div>
+ <div class="mcq" data-a="C"><p>How does a Large Language Model write a sentence?</p>
+  <ol><li>It looks up the answer in a database of facts</li><li>It copies text from websites</li><li>It predicts what is most likely to come next</li><li>It follows rules a programmer wrote</li></ol>
+  <div class="why">That's why it can sound confident and still be wrong. Always verify!</div></div>
 </section>
 
 <!-- ================= ACTIVITY 1 ================= -->
@@ -703,9 +749,21 @@ Tone: Factual and concise. Say "not found" rather than guessing.</div>
 <section class="slide" data-title="Checkpoint 2">
  <span class="tag">✅ Checkpoint 2</span>
  <h2>Checkpoint 2</h2>
- <div class="q"><span class="hint">click to reveal</span><div class="qq">Name the 5 steps of the AI Innovation Action Plan, in order.</div><div class="a">Identify → Associate → Innovate → Integrate → Learn</div></div>
- <div class="q"><span class="hint">click to reveal</span><div class="qq">In which step do you brainstorm along the user journey?</div><div class="a">Step 2: Associate</div></div>
- <div class="q"><span class="hint">click to reveal</span><div class="qq">What do you produce in the "Innovate" step?</div><div class="a">A storyboard of the innovation</div></div>
+ <div class="mcq" data-a="B"><p>What is the correct order of the AI Innovation Action Plan?</p>
+  <ol><li>Identify → Innovate → Associate → Learn → Integrate</li><li>Identify → Associate → Innovate → Integrate → Learn</li><li>Associate → Identify → Integrate → Innovate → Learn</li><li>Innovate → Identify → Associate → Integrate → Learn</li></ol>
+  <div class="why">Memory hook: <b>I</b>n <b>A</b>ll <b>I</b>deas, <b>I</b>terate &amp; <b>L</b>earn.</div></div>
+ <div class="mcq" data-a="C"><p>In which step do you brainstorm along the user journey?</p>
+  <ol><li>Identify</li><li>Innovate</li><li>Associate</li><li>Integrate</li></ol>
+  <div class="why">Step 2, Associate: brainstorm along the user journey.</div></div>
+ <div class="mcq" data-a="A"><p>What do you produce in the "Innovate" step?</p>
+  <ol><li>A storyboard of the innovation</li><li>A KPI dashboard</li><li>A competitor SWOT</li><li>A training plan</li></ol>
+  <div class="why">Step 3, Innovate: storyboard the innovation.</div></div>
+ <div class="mcq" data-a="D"><p>"Experiment and iterate" describes which step?</p>
+  <ol><li>Integrate</li><li>Identify</li><li>Innovate</li><li>Learn</li></ol>
+  <div class="why">Step 5, Learn. Your 3 website rounds this morning were exactly this!</div></div>
+ <div class="mcq" data-a="B"><p>Which step plans across the 5 considerations?</p>
+  <ol><li>Associate</li><li>Integrate</li><li>Learn</li><li>Identify</li></ol>
+  <div class="why">Step 4, Integrate. Those 5 considerations come up in LU3.</div></div>
 </section>
 
 <!-- ================= LU3 ================= -->
@@ -771,9 +829,24 @@ Format: a table plus bullet points, max 1 page.</div>
 <section class="slide" data-title="Checkpoint 3">
  <span class="tag">✅ Checkpoint 3</span>
  <h2>Checkpoint 3</h2>
- <div class="q"><span class="hint">click to reveal</span><div class="qq">List the 5 digital frameworks (considerations) for AI integration.</div><div class="a">Strategic alignment · Data management · Technology setup · People and culture · Governance and ethics</div></div>
- <div class="q"><span class="hint">click to reveal</span><div class="qq">What are the 3 best practices for using Generative AI?</div><div class="a">Strategic implementation (align with objectives) · Prioritize innovation areas (focus on value) · Foster innovation culture (products, services, workflows)</div></div>
- <div class="q"><span class="hint">click to reveal</span><div class="qq">Name the 4 ethical guidelines and what each means.</div><div class="a">Transparency: explain decisions · Fairness: avoid bias · Accountability: assign responsibility · Privacy protection: safeguard data</div></div>
+ <div class="mcq" data-a="C"><p>Which is NOT one of the 5 digital frameworks for AI integration?</p>
+  <ol><li>Strategic alignment</li><li>People and culture</li><li>Marketing automation</li><li>Governance and ethics</li></ol>
+  <div class="why">The 5 are Strategic alignment, Data management, Technology setup, People and culture, and Governance and ethics.</div></div>
+ <div class="mcq" data-a="A"><p>"Train staff, define roles, and foster a culture of learning and experimentation" belongs to…</p>
+  <ol><li>People and culture</li><li>Technology setup</li><li>Strategic alignment</li><li>Data management</li></ol>
+  <div class="why">People and culture.</div></div>
+ <div class="mcq" data-a="D"><p>The best practice "Prioritize innovation areas" means…</p>
+  <ol><li>Always use the newest AI tool</li><li>Automate every process at once</li><li>Let IT decide everything</li><li>Focus on value</li></ol>
+  <div class="why">The 3 best practices are: Strategic implementation (align with objectives), Prioritize innovation areas (focus on value), and Foster innovation culture (products, services, workflows).</div></div>
+ <div class="mcq" data-a="B"><p>A named manager must sign off every AI-drafted proposal. Which ethical guideline is this?</p>
+  <ol><li>Transparency</li><li>Accountability</li><li>Fairness</li><li>Privacy protection</li></ol>
+  <div class="why">Accountability means assigning responsibility.</div></div>
+ <div class="mcq" data-a="D"><p>A staff member pastes a client's guest list into a public AI chatbot. Which guideline is broken?</p>
+  <ol><li>Fairness</li><li>Transparency</li><li>Accountability</li><li>Privacy protection</li></ol>
+  <div class="why">Privacy protection means safeguarding data, and in Singapore the PDPA applies too.</div></div>
+ <div class="mcq" data-a="A"><p>"Explain decisions" is the meaning of…</p>
+  <ol><li>Transparency</li><li>Fairness</li><li>Accountability</li><li>Privacy protection</li></ol>
+  <div class="why">Transparency: e.g. tell guests when they're chatting with a bot.</div></div>
 </section>
 
 <!-- ================= REVISION ================= -->
@@ -787,24 +860,57 @@ Format: a table plus bullet points, max 1 page.</div>
 
 <section class="slide" data-title="Revision · rapid fire">
  <span class="tag">🎯 Revision · rapid fire</span>
- <h2>Rapid fire: say it before you click</h2>
- <div class="q"><span class="hint">reveal</span><div class="qq">Gen AI applications (5)</div><div class="a">Text generation · Image creation · Code writing · Summarization · Translation</div></div>
- <div class="q"><span class="hint">reveal</span><div class="qq">Business benefits of AI innovation (5) + an example each</div><div class="a">Enhance product features (Tesla Autopilot) · Optimize internal operations (Amazon warehouse robots) · Improve decision-making (market and risk analysis) · Create new products (personalised fashion) · Free workers for creativity (chatbots handle routine)</div></div>
- <div class="q"><span class="hint">reveal</span><div class="qq">AI Innovation Action Plan (5 steps)</div><div class="a">Identify: opportunities and challenges · Associate: brainstorm along the user journey · Innovate: storyboard · Integrate: plan across the 5 considerations · Learn: experiment and iterate</div></div>
- <div class="q"><span class="hint">reveal</span><div class="qq">Digital frameworks for AI integration (5)</div><div class="a">Strategic alignment · Data management · Technology setup · People and culture · Governance and ethics</div></div>
- <div class="q"><span class="hint">reveal</span><div class="qq">Best practices for using Gen AI (3)</div><div class="a">Strategic implementation: align with objectives · Prioritize innovation areas: focus on value · Foster innovation culture: products, services, workflows</div></div>
- <div class="q"><span class="hint">reveal</span><div class="qq">Ethical guidelines (4)</div><div class="a">Transparency: explain decisions · Fairness: avoid bias · Accountability: assign responsibility · Privacy protection: safeguard data</div></div>
- <div class="notes">Content matches Revision_AIBM.pdf on the Padlet exactly. Pairs: one covers the answers, the other recites. Then swap.</div>
+ <h2>Rapid-fire quiz: 10 questions</h2>
+ <div class="mcq" data-a="B"><p>Which list shows the 5 Gen AI applications?</p>
+  <ol><li>Text, Image, Video, Music, Search</li><li>Text generation, Image creation, Code writing, Summarization, Translation</li><li>Chatbots, Robots, Drones, Sensors, Cameras</li><li>Writing, Reading, Listening, Speaking, Coding</li></ol>
+  <div class="why">Text generation · Image creation · Code writing · Summarization · Translation.</div></div>
+ <div class="mcq" data-a="C"><p>Tesla's Autopilot is the course example for…</p>
+  <ol><li>Create new products</li><li>Optimize internal operations</li><li>Enhance product features</li><li>Free workers for creativity</li></ol>
+  <div class="why">Enhance product features: AI adds new capabilities to an existing product.</div></div>
+ <div class="mcq" data-a="A"><p>"AI analyzes market data for risk management, helping firms make informed investments" is…</p>
+  <ol><li>Improve decision-making</li><li>Create new products</li><li>Optimize internal operations</li><li>Enhance product features</li></ol>
+  <div class="why">Improve decision-making.</div></div>
+ <div class="mcq" data-a="D"><p>"AI helps fashion companies design personalized items based on customer preferences" is…</p>
+  <ol><li>Enhance product features</li><li>Improve decision-making</li><li>Free workers for creativity</li><li>Create new products</li></ol>
+  <div class="why">Create new products.</div></div>
+ <div class="mcq" data-a="B"><p>Step 1 of the AI Innovation Action Plan is "Identify"… what?</p>
+  <ol><li>The right AI tool</li><li>Opportunities and challenges</li><li>The project budget</li><li>Who to hire</li></ol>
+  <div class="why">Identify opportunities and challenges, then Associate, Innovate, Integrate, Learn.</div></div>
+ <div class="mcq" data-a="C"><p>"Collect and integrate accurate, high-quality data ensuring compliance and reliability" is…</p>
+  <ol><li>Technology setup</li><li>Governance and ethics</li><li>Data management</li><li>Strategic alignment</li></ol>
+  <div class="why">Data management.</div></div>
+ <div class="mcq" data-a="A"><p>"Align AI initiatives with business goals and develop clear rollout plans for investment" is…</p>
+  <ol><li>Strategic alignment</li><li>People and culture</li><li>Technology setup</li><li>Data management</li></ol>
+  <div class="why">Strategic alignment.</div></div>
+ <div class="mcq" data-a="D"><p>"Deploy AI models, build infrastructure, and develop technical expertise" is…</p>
+  <ol><li>Governance and ethics</li><li>Strategic alignment</li><li>People and culture</li><li>Technology setup</li></ol>
+  <div class="why">Technology setup.</div></div>
+ <div class="mcq" data-a="B"><p>Which is one of the 3 best practices for using Generative AI?</p>
+  <ol><li>Replace staff wherever possible</li><li>Foster an innovation culture across products, services and workflows</li><li>Use only one AI tool company-wide</li><li>Keep AI projects secret until launch</li></ol>
+  <div class="why">Strategic implementation · Prioritize innovation areas · Foster innovation culture.</div></div>
+ <div class="mcq" data-a="C"><p>"Fairness" in the ethical guidelines means…</p>
+  <ol><li>Explain decisions</li><li>Safeguard data</li><li>Avoid bias</li><li>Assign responsibility</li></ol>
+  <div class="why">Transparency: explain decisions · Fairness: avoid bias · Accountability: assign responsibility · Privacy protection: safeguard data.</div></div>
+ <div class="notes">Content matches Revision_AIBM.pdf on the Padlet. Run it as a team game: each group answers on paper, then click to reveal. Use Reset to replay.</div>
 </section>
 
 <section class="slide" data-title="Revision · apply it">
  <span class="tag">🎯 Revision · apply</span>
  <h2>Apply it to a scenario</h2>
  <div class="card n"><p>The Bencoolen wants to use AI to draft event proposals automatically from client calls.</p></div>
- <div class="q" style="margin-top:12px"><span class="hint">reveal</span><div class="qq">Which business benefit(s) does this deliver?</div><div class="a">Free workers for creativity (sales staff spend less time on admin); Optimize internal operations (faster, more consistent proposals).</div></div>
- <div class="q"><span class="hint">reveal</span><div class="qq">Which Gen AI applications does it use?</div><div class="a">Summarization (call notes) + Text generation (the proposal), and possibly Translation for overseas clients.</div></div>
- <div class="q"><span class="hint">reveal</span><div class="qq">Name one consideration under Data management and one under Governance &amp; ethics.</div><div class="a">Data: call recordings must be accurate and PDPA-compliant with consent. Governance: a named staff member reviews each proposal before it's sent (Accountability).</div></div>
- <div class="q"><span class="hint">reveal</span><div class="qq">How would you apply the "Learn" step?</div><div class="a">Pilot it with one sales person for 30 days, compare proposal turnaround time and win rate, then iterate.</div></div>
+ <div style="height:12px"></div>
+ <div class="mcq" data-a="A"><p>Which business benefit does this mainly deliver?</p>
+  <ol><li>Free workers for creativity</li><li>Create new products</li><li>Enhance product features</li><li>None, it's just a cost</li></ol>
+  <div class="why">Sales staff spend less time on admin and more time with clients. Optimize internal operations is also a fair second answer.</div></div>
+ <div class="mcq" data-a="C"><p>Which pair of Gen AI applications does it use?</p>
+  <ol><li>Image creation + Code writing</li><li>Translation + Image creation</li><li>Summarization + Text generation</li><li>Code writing + Translation</li></ol>
+  <div class="why">It summarizes the call notes, then generates the proposal text.</div></div>
+ <div class="mcq" data-a="D"><p>"Call recordings must be accurate and collected with consent under PDPA." Which consideration is this?</p>
+  <ol><li>Technology setup</li><li>Strategic alignment</li><li>People and culture</li><li>Data management</li></ol>
+  <div class="why">Data management covers accurate, high-quality, compliant data. Governance and ethics would also check the PDPA risk.</div></div>
+ <div class="mcq" data-a="B"><p>Which action best applies the "Learn" step?</p>
+  <ol><li>Roll it out to every team on day 1</li><li>Pilot it with one salesperson for 30 days, measure the results, then iterate</li><li>Wait until the AI is perfect</li><li>Ask the vendor to decide</li></ol>
+  <div class="why">Learn means experiment and iterate: start small, measure, and improve.</div></div>
 </section>
 
 <section class="slide" data-title="Website showcase" data-timer="6">
@@ -922,6 +1028,44 @@ document.querySelectorAll(".prompt .copy").forEach(b => b.addEventListener("clic
   catch { const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
   b.textContent = "Copied ✓"; b.classList.add("done"); setTimeout(() => { b.textContent = "Copy"; b.classList.remove("done"); }, 1600);
 }));
+
+// multiple choice
+slides.forEach(s => {
+  const qs = [...s.querySelectorAll(".mcq")]; if (!qs.length) return;
+  const bar = document.createElement("div"); bar.className = "mcqbar";
+  bar.innerHTML = '<span class="sc"></span><span class="msg"></span><button class="rs">↺ Reset</button><button class="ra">Reveal all</button>';
+  s.querySelector("h2").after(bar);
+  const sc = bar.querySelector(".sc"), msg = bar.querySelector(".msg");
+  const upd = () => {
+    const d = qs.filter(q => q.classList.contains("done")).length, r = qs.filter(q => q.dataset.got === "1").length;
+    sc.textContent = "Score " + r + " / " + qs.length;
+    msg.textContent = d === qs.length ? (r === qs.length ? "🎉 Perfect!" : r >= qs.length * .6 ? "👍 Nice work" : "📖 Review this one again") : "";
+  };
+  qs.forEach((q, qi) => {
+    const items = [...q.querySelectorAll("ol li")], ans = "ABCDE".indexOf(q.dataset.a);
+    const p = q.querySelector("p"); p.insertAdjacentHTML("afterbegin", '<span class="n">Q' + (qi + 1) + '</span>');
+    const box = document.createElement("div"); box.className = "opts";
+    items.forEach((li, i) => {
+      const b = document.createElement("button"); b.className = "opt";
+      b.innerHTML = '<span class="L">' + "ABCDE"[i] + "</span><span>" + li.innerHTML + "</span>";
+      b.onclick = () => {
+        if (q.classList.contains("done")) return;
+        q.classList.add("done"); q.dataset.got = i === ans ? "1" : "0";
+        box.children[ans].classList.add("right"); if (i !== ans) b.classList.add("wrong");
+        const why = q.querySelector(".why");
+        why.insertAdjacentHTML("afterbegin", i === ans ? '<b class="ok">✓ Correct! </b>' : '<b class="no">✗ Not quite. The answer is ' + "ABCDE"[ans] + '. </b>');
+        upd();
+      };
+      box.appendChild(b);
+    });
+    q.querySelector("ol").after(box);
+    if (!q.querySelector(".why")) q.insertAdjacentHTML("beforeend", '<div class="why"></div>');
+    q._why = q.querySelector(".why").innerHTML;
+  });
+  bar.querySelector(".rs").onclick = () => { qs.forEach(q => { q.classList.remove("done"); delete q.dataset.got; q.querySelectorAll(".opt").forEach(o => o.classList.remove("right", "wrong")); q.querySelector(".why").innerHTML = q._why; }); upd(); };
+  bar.querySelector(".ra").onclick = () => { qs.forEach(q => { if (!q.classList.contains("done")) { q.classList.add("done"); q.dataset.got = "0"; q.querySelectorAll(".opt")["ABCDE".indexOf(q.dataset.a)].classList.add("right"); } }); upd(); };
+  upd();
+});
 
 // reveal
 document.querySelectorAll(".q").forEach(q => q.addEventListener("click", () => q.classList.toggle("open")));
