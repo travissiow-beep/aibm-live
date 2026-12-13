@@ -69,6 +69,7 @@ section.divider .tag{background:var(--yellow)}
 .prompt{position:relative;background:#0f1a33;color:#e9eefb;border-radius:12px;padding:16px 18px 16px;margin:12px 0;font-family:Consolas,"Cascadia Mono",Menlo,monospace;font-size:clamp(13px,1.1vw,16px);line-height:1.55;white-space:pre-wrap}
 .prompt .copy{position:absolute;top:10px;right:10px;background:var(--yellow);color:var(--navy);border:none;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer;font-family:"Segoe UI",sans-serif;font-size:13px}
 .prompt .copy.done{background:#7bd88f}
+.grid .prompt{padding-top:44px}
 .prompt .hl{color:var(--yellow);font-weight:700}
 .prompt-label{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:16px}
 /* timer */
@@ -440,7 +441,7 @@ Use Singapore context, SGD and British spelling.</div>
   <span class="tag">Activity 1 · Peer learning · groups of 4 · 90 min</span>
   <h1>Prompt engineering → build a website</h1>
   <p class="lead">Topic: <b>create a website highlighting popular tourist attractions in Singapore</b>, such as Marina Bay Sands and Sentosa. Think first, prompt second.</p>
-  <div class="notes">Same topic as the Learner Guide "Crafting a Prompt" hands-on, but groups of 4, peer learning, and no presenting. Flow: teach the framework (10) → be sure of the issue: attracting tourists (10) → build the prompt together, laptops closed (25) → run &amp; compare (15) → refine (20) → post (10). Benefit links: "Code writing" + "Free workers for creativity".</div>
+  <div class="notes">Same topic as the Learner Guide "Crafting a Prompt" hands-on, but groups of 4, peer learning, and no presenting. Flow: teach the framework (10) → be sure of the issue: attracting tourists (10) → build the prompt together, laptops closed (25) → improve my prompt, run &amp; refine (25) → learn what you're unsure of (10) → post (10). Benefit links: "Code writing" + "Free workers for creativity".</div>
  </div>
 </section>
 
@@ -475,20 +476,20 @@ Use Singapore context, SGD and British spelling.</div>
  <div class="grid g2">
   <div>
    <div class="prompt-label">❌ Weak prompt</div>
-   <div class="prompt"><button class="copy">Copy</button>Make a website about Singapore tourist attractions.</div>
-   <p>The result is generic: a list of places, a stock layout, and no reason for anyone to visit.</p>
+   <div class="prompt"><button class="copy">Copy</button>Plan a holiday to Japan for me.</div>
+   <p>The result is generic: a tourist-trap list that ignores who's going, the budget and the pace you want.</p>
   </div>
   <div>
    <div class="prompt-label">✅ Framework prompt</div>
-   <div class="prompt"><button class="copy">Copy</button><span class="hl">Persona:</span> You are a travel web designer for a tourism board.
-<span class="hl">Context:</span> First-time visitors on a 3-day stopover only know Marina Bay Sands, so they miss Sentosa, Gardens by the Bay and the heritage districts.
-<span class="hl">Task:</span> Build a website that makes them want to visit 6 top attractions.
-<span class="hl">Format:</span> One HTML page, mobile-friendly: hero, a card per attraction (why go, best time, how to get there), a 3-day itinerary.
-<span class="hl">Exemplar:</span> Visual like the Visit Singapore site.
-<span class="hl">Tone:</span> Exciting, welcoming, a touch of luxury.</div>
+   <div class="prompt"><button class="copy">Copy</button><span class="hl">Persona:</span> You are an experienced family travel planner who knows Japan well.
+<span class="hl">Context:</span> We are a family of 4 (kids aged 6 and 10) on our first trip to Japan in December. Budget S$8,000 excluding flights. The kids get tired with long travel days.
+<span class="hl">Task:</span> Plan a 5-day Tokyo itinerary.
+<span class="hl">Format:</span> A day-by-day table: morning, afternoon, evening, estimated cost, and travel time between stops.
+<span class="hl">Exemplar:</span> Like a travel blogger's "perfect 5 days" itinerary, with one insider tip per day.
+<span class="hl">Tone:</span> Practical and friendly.</div>
   </div>
  </div>
- <div class="notes">Run both live in Claude (Artifacts) side by side. Ask: "What exactly made the difference?"</div>
+ <div class="notes">Run both live side by side. Ask: "What exactly made the difference?" A holiday is something everyone has planned, so the parts are easy to see. Then learners apply the same thinking to the tourist website.</div>
 </section>
 
 <section class="slide" data-title="Step 1 · Identify the issue" data-timer="10">
@@ -529,24 +530,14 @@ Tone: <span class="hl">[the feel we want]</span></div>
  <div class="notes">Walk around and challenge vague answers: "Luxurious how?" "Which website exactly?" "Who is the visitor?" The richer the discussion, the better the website.</div>
 </section>
 
-<section class="slide" data-title="Step 3 · Run & compare" data-timer="15">
- <span class="tag">Step 3 · 15 min · laptops open</span>
- <h2>Step 3: run it, and compare</h2>
+<section class="slide" data-title="Step 3 · Improve, run &amp; refine" data-timer="25">
+ <span class="tag">Step 3 · 25 min · laptops open</span>
+ <h2>Step 3: improve your prompt, run it, refine it</h2>
  <div class="timer"></div>
- <ol class="steps">
-  <li>Paste your group's prompt into an AI tool and generate the website.</li>
-  <li>Now run this one-line prompt too:</li>
- </ol>
- <div class="prompt"><button class="copy">Copy</button>Create a website highlighting popular tourist attractions in Singapore.</div>
- <div class="card n"><h3>Discuss</h3><p>Which website is better? Which of the 6 parts made the <b>biggest</b> difference? What would you add to your prompt now?</p></div>
- <p style="margin-top:14px"><b>Tools (pick one):</b> <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> (recommended, uses Artifacts) · <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini Canvas</a> · <a href="https://copilot.microsoft.com" target="_blank" rel="noopener">Copilot</a> · <a href="https://www.wix.com/" target="_blank" rel="noopener">Wix (AI site builder)</a></p>
-</section>
-
-<section class="slide" data-title="Step 4 · Refine" data-timer="20">
- <span class="tag">Step 4 · 20 min</span>
- <h2>Step 4: refine like a pro</h2>
- <div class="timer"></div>
- <p>Don't start again. <b>Iterate</b> with one change per prompt. Copy any of these:</p>
+ <div class="prompt-label">① Ask AI to improve your prompt first</div>
+ <div class="prompt"><button class="copy">Copy</button>Improve my prompt. Here it is: <span class="hl">[paste your group's prompt]</span>
+Before you build anything, check it against the 6-part framework (Persona, Context, Task, Format, Exemplar, Tone). Tell me what is missing or unclear, ask me up to 3 questions, then give me an improved version.</div>
+ <p><b>② Run</b> the improved prompt and generate the website. <b>③ Refine:</b> don't start again, iterate with one change per prompt. Copy any of these:</p>
  <div class="grid g2">
   <div class="prompt"><button class="copy">Copy</button>Add a filter so visitors can show attractions by type: family, nature, nightlife, heritage, luxury.</div>
   <div class="prompt"><button class="copy">Copy</button>Add a suggested 1-day and 3-day itinerary using these attractions, with MRT travel tips between them.</div>
@@ -555,7 +546,22 @@ Tone: <span class="hl">[the feel we want]</span></div>
   <div class="prompt"><button class="copy">Copy</button>Add a language switch for English and Simplified Chinese, and a sticky "Plan my trip" button.</div>
   <div class="prompt"><button class="copy">Copy</button>Before changing anything, list 5 ways to make this site attract more tourists and ask me which to apply.</div>
  </div>
- <div class="notes">Each group member writes at least one refinement prompt. The last prompt reinforces habit 3 (align first). Open the page on a phone to test it.</div>
+ <p style="margin-top:10px"><b>Tools (pick one):</b> <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> (recommended, uses Artifacts) · <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini Canvas</a> · <a href="https://copilot.microsoft.com" target="_blank" rel="noopener">Copilot</a> · <a href="https://www.wix.com/" target="_blank" rel="noopener">Wix (AI site builder)</a></p>
+ <div class="notes">"Improve my prompt" shows AI as a prompt coach: compare the group's original with the improved version. What did the AI add? Each group member then writes at least one refinement prompt. The last refine prompt reinforces habit 3 (align first). Open the page on a phone to test it.</div>
+</section>
+
+<section class="slide" data-title="Step 4 · Learn what you're unsure of" data-timer="10">
+ <span class="tag">Step 4 · 10 min · check-in</span>
+ <h2>Step 4: did you use AI to learn what you were unsure of?</h2>
+ <div class="timer"></div>
+ <p>If any part of the framework confused your group, don't guess. <b>Ask the AI to teach you.</b> For example:</p>
+ <div class="grid g3">
+  <div class="prompt"><button class="copy">Copy</button>What does "Format" mean in a prompt? Give me 3 examples of formats for a tourist website.</div>
+  <div class="prompt"><button class="copy">Copy</button>What would a good Exemplar be for a website about Singapore tourist attractions? Explain why.</div>
+  <div class="prompt"><button class="copy">Copy</button>Should a prompt have only one Persona, or can I combine several? Show me both and compare.</div>
+ </div>
+ <div class="card n" style="margin-top:16px"><h3>Discuss as a group</h3><p>What were you unsure of? What did the AI teach you? Would you change your prompt now?</p></div>
+ <div class="notes">The point: AI is not only a tool to do the work, it's a tutor for what you don't understand yet. Ask each group what they were unsure of. Common confusions: Format vs Task, what an Exemplar is, and whether Persona must be a single role.</div>
 </section>
 
 <section class="slide" data-title="Step 5 · Post" data-timer="10">
