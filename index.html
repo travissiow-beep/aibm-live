@@ -225,7 +225,7 @@ section.divider .notes{color:#4a3b00}
   <tr><td>14:30</td><td>LU2: AI Innovation Action Plan · user journey</td><td>Opportunity doc · Checkpoint 2</td></tr>
   <tr class="brk"><td>15:15</td><td colspan="2">Break</td></tr>
   <tr><td>15:25</td><td>LU3: integrate, best practice &amp; ethics</td><td>1-page plan · Checkpoint 3</td></tr>
-  <tr><td>15:55</td><td>Revision + website showcase</td><td></td></tr>
+  <tr><td>15:55</td><td>Revision quizzes</td><td></td></tr>
   <tr><td><b>16:30</b></td><td colspan="2"><b>Written assessment</b></td></tr>
  </table>
  <div class="notes">The day is built backwards from the 4:30 pm assessment. Everything the revision covers is marked with a 🎯 tag on the slides.</div>
@@ -437,11 +437,22 @@ Use Singapore context, SGD and British spelling.</div>
 <!-- ================= ACTIVITY 1 ================= -->
 <section class="slide divider" data-sec="Activity 1" data-title="Activity 1 · Prompt → Website">
  <div class="in">
-  <span class="tag">Activity 1 · Peer learning in groups · 90 min</span>
+  <span class="tag">Activity 1 · Peer learning · groups of 4 · 90 min</span>
   <h1>Prompt engineering → build a website</h1>
-  <p class="lead">Learn the prompt framework by using it to build The Bencoolen's event landing page.</p>
-  <div class="notes">Benefit links: this is "Code writing" + "Free workers for creativity". Form groups of 3–4 now.</div>
+  <p class="lead">Think first, prompt second. Build The Bencoolen's website by working out together what the AI needs to know.</p>
+  <div class="notes">Form groups of 4 now. Flow: teach the framework (10) → identify the issue (10) → build the prompt together, laptops closed (25) → run &amp; compare (15) → refine (20) → post (10). Benefit links: "Code writing" + "Free workers for creativity".</div>
  </div>
+</section>
+
+<section class="slide" data-title="Think before you prompt">
+ <span class="tag">Why</span>
+ <h2>AI is only as good as your brief</h2>
+ <div class="grid g3">
+  <div class="card"><div class="big-num">🧠</div><h3>AI can't read your mind</h3><p>It doesn't know your venue, your clients or your problem unless you tell it.</p></div>
+  <div class="card"><div class="big-num">📝</div><h3>Brief it like a new designer</h3><p>What would a freelancer need to know on day 1? That's your prompt.</p></div>
+  <div class="card"><div class="big-num">🤝</div><h3>Think together first</h3><p>Today your group agrees each part of the prompt <b>before</b> anyone touches the AI.</p></div>
+ </div>
+ <div class="notes">The point: AI can write prompts for you, but you can only judge a good prompt (and add the context it lacks) if you understand what it needs.</div>
 </section>
 
 <section class="slide" data-title="The prompt framework">
@@ -480,62 +491,60 @@ Use Singapore context, SGD and British spelling.</div>
  <div class="notes">Run both live in Claude (Artifacts) side by side. Ask: "What exactly made the difference?"</div>
 </section>
 
-<section class="slide" data-title="Group roles">
- <span class="tag">Peer learning</span>
- <h2>Your group roles (rotate every round)</h2>
+<section class="slide" data-title="Step 1 · Identify the issue" data-timer="10">
+ <span class="tag">Step 1 · Groups of 4 · 10 min · laptops closed</span>
+ <h2>Step 1: what problem should your website solve?</h2>
+ <div class="timer"></div>
+ <p>Look back at the <b>business benefits slide</b> and use your own experience of The Bencoolen. Discuss as a group: what is the issue?</p>
  <div class="grid g4">
-  <div class="card role"><div class="ico">⌨️</div><h3>Prompter</h3><p>Types the prompt. Rotates each round, so everyone gets a turn.</p></div>
-  <div class="card role"><div class="ico">✅</div><h3>Framework checker</h3><p>Ticks off all 6 parts before anyone hits Enter.</p></div>
-  <div class="card role"><div class="ico">📱</div><h3>Tester</h3><p>Opens the site on a phone: does it work, and does it look like us?</p></div>
-  <div class="card role"><div class="ico">🎤</div><h3>Presenter</h3><p>Explains your prompt choices during peer review and the showcase.</p></div>
+  <div class="card"><p>Few corporate clients find us online.</p></div>
+  <div class="card"><p>Clients can't picture our spaces before a site visit.</p></div>
+  <div class="card"><p>Enquiries take too long to answer.</p></div>
+  <div class="card"><p>Couples don't know we do weddings.</p></div>
  </div>
+ <div class="card n" style="margin-top:16px"><h3>Agree one sentence</h3><p>"Our website must help <b>[who]</b> to <b>[do what]</b>, because <b>[the issue]</b>."</p></div>
+ <div class="notes">These are prompts for discussion; groups should find their own issue. The issue becomes their Task in Step 2. Everyone contributes, because peer learning means the group pools what it knows rather than one person doing it.</div>
+</section>
+
+<section class="slide" data-title="Step 2 · Build the prompt together" data-timer="25">
+ <span class="tag">Step 2 · 25 min · still no AI!</span>
+ <h2>Step 2: build your prompt together, part by part</h2>
+ <div class="timer"></div>
+ <div class="grid g3">
+  <div class="card y"><h3>👤 Persona</h3><p>Who is the best expert to build this for us? A web designer for luxury venues? A wedding marketer?</p></div>
+  <div class="card y"><h3>🧭 Context</h3><p>Who are we, who visits the site, and what makes our venue interesting?</p></div>
+  <div class="card y"><h3>✅ Task</h3><p>From your Step 1 issue: what exactly should the AI do?</p></div>
+  <div class="card y"><h3>📐 Format</h3><p>What kind of website? One page or several? Which sections? An enquiry form? Mobile-friendly?</p></div>
+  <div class="card y"><h3>💡 Example</h3><p>Which websites do you like? Name them or describe what you like about them.</p></div>
+  <div class="card y"><h3>🎨 Tone</h3><p>How should it feel? Luxurious? Warm? Playful? Corporate?</p></div>
+ </div>
+ <div class="prompt-label">Fill in your group's answers</div>
+ <div class="prompt"><button class="copy">Copy</button>Persona: You are <span class="hl">[expert]</span>.
+Context: <span class="hl">[who we are, who the visitors are, what makes The Bencoolen interesting]</span>
+Task: <span class="hl">[what the AI must build, based on our issue]</span>
+Format: <span class="hl">[type of website, sections, features]</span>
+Example: <span class="hl">[websites we like and why]</span>
+Tone: <span class="hl">[the feel we want]</span></div>
+ <div class="post">Your group's finished prompt in the "Prompt Engineering" section, <b>before</b> you run it</div>
+ <div class="notes">Walk around and challenge vague answers: "Luxurious how?" "Which website exactly?" "Who is the visitor?" The richer the discussion, the better the website.</div>
+</section>
+
+<section class="slide" data-title="Step 3 · Run & compare" data-timer="15">
+ <span class="tag">Step 3 · 15 min · laptops open</span>
+ <h2>Step 3: run it, and compare</h2>
+ <div class="timer"></div>
+ <ol class="steps">
+  <li>Paste your group's prompt into an AI tool and generate the website.</li>
+  <li>Now run this one-line prompt too:</li>
+ </ol>
+ <div class="prompt"><button class="copy">Copy</button>Create a website for The Bencoolen event venue in Singapore.</div>
+ <div class="card n"><h3>Discuss</h3><p>Which website is better? Which of the 6 parts made the <b>biggest</b> difference? What would you add to your prompt now?</p></div>
  <p style="margin-top:14px"><b>Tools (pick one):</b> <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> (recommended, uses Artifacts) · <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini Canvas</a> · <a href="https://copilot.microsoft.com" target="_blank" rel="noopener">Copilot</a> · <a href="https://www.wix.com/" target="_blank" rel="noopener">Wix (AI site builder)</a></p>
 </section>
 
-<section class="slide" data-title="Warm-up: enquiry email" data-timer="10">
- <span class="tag">Warm-up · pairs · 10 min</span>
- <h2>Warm-up: reply to an event enquiry</h2>
- <div class="timer"></div>
- <ol class="steps">
-  <li>Each person fills in the template and runs it in any AI.</li>
-  <li>Swap with your partner, who scores it out of 6 (one point per framework part) and suggests 1 improvement.</li>
-  <li>The group picks the best email.</li>
- </ol>
- <div class="prompt"><button class="copy">Copy</button>Persona: You are <span class="hl">[role]</span> at The Bencoolen.
-Context: A client <span class="hl">[company]</span> enquired about <span class="hl">[event type, pax, date]</span>.
-Task: Write a reply email that <span class="hl">[goal, e.g. books a site visit]</span>.
-Format: <span class="hl">[length, structure, subject line]</span>
-Example: <span class="hl">[paste a past email you liked, or describe one]</span>
-Tone: <span class="hl">[e.g. warm, professional]</span></div>
- <div class="post">Your group's best prompt, in the "Prompt Engineering" section</div>
-</section>
-
-<section class="slide" data-title="Build · Round 1 & 2" data-timer="25">
- <span class="tag">Build · 25 min</span>
- <h2>Round 1 → Round 2: feel the difference</h2>
- <div class="timer"></div>
- <div class="grid g2">
-  <div>
-   <h3>Round 1 · basic (5 min)</h3>
-   <div class="prompt"><button class="copy">Copy</button>Create a landing page for The Bencoolen event venue in Singapore.</div>
-   <p>Save the result. What's missing?</p>
-  </div>
-  <div>
-   <h3>Round 2 · full framework (20 min). New Prompter!</h3>
-   <div class="prompt"><button class="copy">Copy</button>Persona: You are an award-winning web designer for luxury hospitality brands.
-Context: The Bencoolen is a heritage event venue in Singapore run by Iconic Locations. Our target is <span class="hl">[corporate events / weddings]</span>. Our key selling points are <span class="hl">[3 points]</span>.
-Task: Build a one-page landing page that makes visitors submit an enquiry.
-Format: One HTML page, mobile-first, with sections: hero with tagline, our spaces, event packages, why choose us, testimonials, enquiry form (name, company, date, pax, event type).
-Example: Feels like a boutique heritage hotel website: generous white space, elegant serif headings.
-Tone: Elegant, warm, confident. Short sentences.</div>
-  </div>
- </div>
- <div class="notes">Groups personalise the [brackets]. Let them use their real knowledge of the venue; this is where they learn the most from each other.</div>
-</section>
-
-<section class="slide" data-title="Build · Round 3 refine" data-timer="15">
- <span class="tag">Build · Round 3 · 15 min</span>
- <h2>Round 3: refine like a pro</h2>
+<section class="slide" data-title="Step 4 · Refine" data-timer="20">
+ <span class="tag">Step 4 · 20 min</span>
+ <h2>Step 4: refine like a pro</h2>
  <div class="timer"></div>
  <p>Don't start again. <b>Iterate</b> with one change per prompt. Copy any of these:</p>
  <div class="grid g2">
@@ -546,24 +555,18 @@ Tone: Elegant, warm, confident. Short sentences.</div>
   <div class="prompt"><button class="copy">Copy</button>Add a sticky "Book a site visit" button and an FAQ section with 5 questions.</div>
   <div class="prompt"><button class="copy">Copy</button>Before changing anything, list 5 ways to make this page convert better and ask me which to apply.</div>
  </div>
- <div class="notes">The last prompt reinforces habit 3 (align first). Testers should open the page on their phones.</div>
+ <div class="notes">Each group member writes at least one refinement prompt. The last prompt reinforces habit 3 (align first). Open the page on a phone to test it.</div>
 </section>
 
-<section class="slide" data-title="Peer review" data-timer="25">
- <span class="tag">Peer review · 25 min</span>
- <h2>Peer review: swap and improve</h2>
+<section class="slide" data-title="Step 5 · Post" data-timer="10">
+ <span class="tag">Step 5 · 10 min</span>
+ <h2>Step 5: post and learn from other groups</h2>
  <div class="timer"></div>
  <ol class="steps">
-  <li>Swap your site link <b>and</b> your Round 2 prompt with the next group (10 min).</li>
-  <li>Fill in the 3-point card below for them.</li>
-  <li>Get your card back and apply <b>one</b> piece of feedback (10 min).</li>
-  <li>Post your final link (5 min).</li>
+  <li>Post your website link and group name on the Padlet.</li>
+  <li>Open two other groups' websites and their prompts.</li>
+  <li>React ❤️ to the one you'd use, and borrow one idea for your own prompt.</li>
  </ol>
- <div class="grid g3">
-  <div class="card y"><h3>👍 What works</h3><p>One thing we'd keep.</p></div>
-  <div class="card y"><h3>🧩 Framework gap</h3><p>Which of the 6 parts was weak or missing?</p></div>
-  <div class="card y"><h3>🔁 Try this prompt</h3><p>Write one refinement prompt for them.</p></div>
- </div>
  <div class="post">Your site link + group name in the "My Website" section</div>
 </section>
 
@@ -911,14 +914,6 @@ Format: a table plus bullet points, max 1 page.</div>
  <div class="mcq" data-a="B"><p>Which action best applies the "Learn" step?</p>
   <ol><li>Roll it out to every team on day 1</li><li>Pilot it with one salesperson for 30 days, measure the results, then iterate</li><li>Wait until the AI is perfect</li><li>Ask the vendor to decide</li></ol>
   <div class="why">Learn means experiment and iterate: start small, measure, and improve.</div></div>
-</section>
-
-<section class="slide" data-title="Website showcase" data-timer="6">
- <span class="tag">Showcase · 6 min</span>
- <h2>60-second website showcase</h2>
- <div class="timer"></div>
- <p class="lead">Two groups, 60 seconds each: your site, your best prompt, and one thing the competitor research changed.</p>
- <p>Everyone else: react on the Padlet "My Website" section ❤️</p>
 </section>
 
 <section class="slide" data-title="Assessment briefing">
