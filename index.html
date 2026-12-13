@@ -106,6 +106,46 @@ section.divider .notes{color:#4a3b00}
 .navbtns{position:fixed;bottom:16px;right:16px;display:flex;gap:8px;z-index:10}
 .navbtns button{width:52px;height:52px;border-radius:50%;border:none;background:var(--navy);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .navbtns button:hover{background:var(--navy2)}
+/* step reveal */
+[data-step]{opacity:0;transform:translateY(14px) scale(.97);transition:opacity .55s ease,transform .55s ease,box-shadow .4s}
+[data-step].shown{opacity:1;transform:none}
+.stephint{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:99px;padding:6px 14px;font-size:13px;opacity:.85;z-index:9;display:none}
+/* AI nest slide */
+.nestwrap{display:grid;grid-template-columns:230px 1fr;gap:22px;align-items:start}
+.terms{display:flex;flex-direction:column;gap:10px}
+.terms .term{border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;font-weight:700;color:#9aa3b5;font-size:clamp(14px,1.2vw,18px);transition:all .4s}
+.terms .term.lit{color:var(--navy);border-color:var(--yellow);background:#fff8e1;box-shadow:0 4px 14px rgba(245,184,0,.25)}
+.timeline{display:flex;align-items:center;gap:0;margin:0 0 16px;position:relative}
+.timeline .tl-line{position:absolute;left:0;right:0;top:50%;height:4px;background:var(--line);border-radius:4px}
+.timeline .tl-fill{position:absolute;left:0;top:50%;height:4px;background:var(--yellow);border-radius:4px;width:0;transition:width .7s ease}
+.timeline .yr{position:relative;flex:1;text-align:center}
+.timeline .yr span{display:inline-block;background:#fff;border:2px solid var(--line);border-radius:99px;padding:3px 12px;font-weight:800;color:#9aa3b5;font-size:14px;transition:all .4s}
+.timeline .yr.lit span{background:var(--yellow);border-color:var(--yellow);color:var(--navy);transform:scale(1.12)}
+.nest{border-radius:22px;padding:14px 18px 18px;border:2px solid}
+.nest h4{margin:0;font-size:clamp(15px,1.35vw,20px);color:var(--navy)}
+.nest h4 .yr{background:#fff36b;padding:0 6px;border-radius:4px;margin-left:6px}
+.nest .d{margin:2px 0 12px;font-size:clamp(13px,1.15vw,16px);color:#2c3550}
+.n1{background:#dbe8f7;border-color:#2b4c8c}
+.n2{background:#dcebd0;border-color:#2b4c8c}
+.n3{background:#fbf0c4;border-color:#2b4c8c}
+.n4{background:#fbe0d3;border-color:#2b4c8c}
+.shapes{font-size:20px;letter-spacing:4px;margin-left:8px}
+.shapes .qm{display:inline-block;color:var(--navy);font-weight:900;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.35)}}
+.llm{background:#fff;border-radius:12px;padding:10px 14px;margin-bottom:10px}
+.llm .sent{font-weight:600;font-size:clamp(14px,1.2vw,17px)}
+.llm .blank{display:inline-block;min-width:80px;border-bottom:3px solid var(--navy);color:var(--navy2)}
+.bars{margin-top:8px}
+.bars div{display:flex;align-items:center;gap:8px;font-size:14px;margin:3px 0}
+.bars i{display:block;height:12px;background:var(--navy);border-radius:6px;width:0;transition:width 1s ease .3s}
+.shown .bars i{width:var(--w)}
+.fake{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fake .m{background:#22625a;color:#fff;font-weight:700;border-radius:6px;padding:6px 12px;font-size:15px}
+.fake .arr{font-size:26px;color:var(--navy)}
+.fake .df{background:#e5191c;color:#fff;font-weight:800;padding:8px 16px;font-size:clamp(18px,1.8vw,26px);border-radius:4px;animation:glitch 1.6s infinite}
+@keyframes glitch{0%,100%{transform:none;text-shadow:none}92%{transform:translate(2px,-1px);text-shadow:-3px 0 #00e5ff,3px 0 #ff00c8}96%{transform:translate(-2px,1px)}}
+.fake .q2{flex-basis:100%;font-size:14px;color:#7a1d1d;font-weight:600;margin-top:4px}
+@media (max-width:800px){.nestwrap{grid-template-columns:1fr}.terms{flex-direction:row;flex-wrap:wrap}}
 @media (max-width:700px){
   .bar .brand span{display:none}
   section.slide{padding-top:24px}
@@ -234,16 +274,72 @@ Use Singapore context, SGD and British spelling.</div>
  <div class="notes">Assessment item: be able to list the 5 applications. Ask the room for one example from their own job for each.</div>
 </section>
 
-<section class="slide" data-title="How it works">
- <span class="tag">LU1</span>
- <h2>How Gen AI works, in one slide</h2>
- <div class="grid g3">
-  <div class="card"><div class="big-num">1</div><h3>Learns patterns</h3><p>It is trained on huge amounts of text, images and code using machine learning and deep learning.</p></div>
-  <div class="card"><div class="big-num">2</div><h3>Predicts</h3><p>It generates the most likely next word or pixel, based on your prompt.</p></div>
-  <div class="card"><div class="big-num">3</div><h3>Doesn't "know"</h3><p>So it can sound confident and still be wrong (a hallucination). That's why habit 5 is <i>verify</i>.</p></div>
+<section class="slide" data-title="AI terms & timeline" data-steps="6">
+ <span class="tag">LU1 · Understanding the terms</span>
+ <h2>From AI to Deep Fakes: how did we get here?</h2>
+ <div class="timeline">
+  <div class="tl-line"></div><div class="tl-fill" id="tlFill"></div>
+  <div class="yr" data-lit="1"><span>1950s</span></div>
+  <div class="yr" data-lit="2"><span>2010s</span></div>
+  <div class="yr" data-lit="4"><span>2020s</span></div>
+  <div class="yr" data-lit="6"><span>Today</span></div>
  </div>
- <div class="card n" style="margin-top:16px"><h3>Narrow → Broad → Super AI</h3><p>Today's tools are <b>narrow</b>: good at specific tasks. <b>Broad</b> (general) AI and <b>Super</b> AI are still future concepts. See the Learner's Guide for the full definitions.</p></div>
- <div class="notes">This condenses the ML / DL / GAN and AI-types slides in LG v1.1. Point learners to those pages for reading; don't spend more than 10 minutes here.</div>
+ <div class="nestwrap">
+  <div class="terms">
+   <div class="term" data-lit="1">Artificial Intelligence</div>
+   <div class="term" data-lit="2">Machine Learning</div>
+   <div class="term" data-lit="3">Deep Learning</div>
+   <div class="term" data-lit="4">Generative AI</div>
+   <div class="term" data-lit="5">Large Language Models</div>
+   <div class="term" data-lit="6">Deep Fakes</div>
+  </div>
+  <div class="nest n1" data-step="1">
+   <h4>Artificial Intelligence <span class="yr">1950's</span></h4>
+   <div class="d">Simulate a human in learning, inferring and reasoning.</div>
+   <div class="nest n2" data-step="2">
+    <h4>Machine Learning <span class="yr">2010's</span> <span class="shapes">🟦🔴🔺🟦🔴🔺<span class="qm">?</span></span></h4>
+    <div class="d">Learning from data and identifying patterns <b>without being programmed</b>.</div>
+    <div class="nest n3" data-step="3">
+     <h4>Deep Learning <span class="yr">2010's</span> 🧠</h4>
+     <div class="d">Simulates how a brain works through <b>multiple layers of neural networks</b>.</div>
+     <div class="nest n4" data-step="4">
+      <h4>Generative AI <span class="yr">2020's</span></h4>
+      <div class="d">Generates <b>new content</b> based on a <b>Large Language Model</b>, which predicts what comes next when constructing a sentence, paragraph or entire document.</div>
+      <div class="llm" data-step="5">
+       <div class="sent">LLM in action: "The Bencoolen is a heritage <span class="blank">______</span>"</div>
+       <div class="bars">
+        <div><span style="width:70px">venue</span><i style="--w:62%"></i>62%</div>
+        <div><span style="width:70px">building</span><i style="--w:21%"></i>21%</div>
+        <div><span style="width:70px">hotel</span><i style="--w:9%"></i>9%</div>
+       </div>
+      </div>
+      <div class="fake" data-step="6">
+       <span class="m">Audio Model</span><span class="m">Video Model</span><span class="arr">→</span><span class="df">Deep Fakes</span>
+       <div class="q2">⚠️ Would you recognise a fake video call from your CEO asking you to transfer money urgently?</div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="notes">Press → to build the diagram one layer at a time (6 steps); the slide moves on after the last one. Pause at each layer and ask a question:
+(1) "When do you think AI started?" Most people guess 2020; the answer is 1956 (Dartmouth).
+(2) ML: "What comes next in the shapes?" It learns the pattern from examples, not rules.
+(3) DL: layers, like neurons in a brain.
+(4) Gen AI: it creates new content rather than just classifying.
+(5) LLM: it just predicts the next word using probabilities, so it can sound confident and be wrong. Link to the habit "verify".
+(6) Deep fakes: tell the 2024 Hong Kong case where an employee paid out about US$25M after a deepfake video call. Then try the deep-fake detector link on the Padlet (OTHER LINKS).</div>
+</section>
+
+<section class="slide" data-title="Narrow, Broad, Super AI">
+ <span class="tag">LU1</span>
+ <h2>Narrow → Broad → Super AI</h2>
+ <div class="grid g3">
+  <div class="card y"><h3>Narrow AI</h3><p>Good at specific tasks. <b>Every tool we use today</b> is narrow AI: ChatGPT, Gemini, Copilot.</p></div>
+  <div class="card"><h3>Broad AI</h3><p>Handles many kinds of tasks, closer to human flexibility. Still emerging.</p></div>
+  <div class="card"><h3>Super AI</h3><p>Smarter than humans in every area. A future concept, and still theoretical.</p></div>
+ </div>
+ <div class="notes">See the Learner's Guide for the full definitions. Keep this to 3 minutes.</div>
 </section>
 
 <section class="slide" data-title="Business benefits">
@@ -749,8 +845,32 @@ slides.forEach((s, i) => {
 document.getElementById("menuBtn").onclick = () => menu.classList.toggle("open");
 menu.addEventListener("click", e => { if (e.target.tagName === "A") menu.classList.remove("open"); });
 
-function show(i) {
+const hint = document.createElement("div"); hint.className = "stephint"; document.body.appendChild(hint);
+function applyStep(s) {
+  const n = +(s.dataset.steps || 0); if (!n) { hint.style.display = "none"; return; }
+  const st = s._step || 0;
+  s.querySelectorAll("[data-step]").forEach(e => e.classList.toggle("shown", +e.dataset.step <= st));
+  s.querySelectorAll("[data-lit]").forEach(e => e.classList.toggle("lit", +e.dataset.lit <= st));
+  const fill = s.querySelector(".tl-fill");
+  if (fill) { const lit = [...s.querySelectorAll(".timeline .yr")].filter(y => +y.dataset.lit <= st).length; const tot = s.querySelectorAll(".timeline .yr").length; fill.style.width = (lit ? (lit - .5) / tot * 100 : 0) + "%"; }
+  hint.textContent = st < n ? "Press → to reveal (" + st + "/" + n + ")" : "";
+  hint.style.display = st < n ? "block" : "none";
+}
+function next() {
+  const s = slides[cur], n = +(s.dataset.steps || 0);
+  if (n && (s._step || 0) < n) { s._step = (s._step || 0) + 1; applyStep(s); return; }
+  show(cur + 1, 0);
+}
+function prev() {
+  const s = slides[cur];
+  if (+(s.dataset.steps || 0) && (s._step || 0) > 0) { s._step--; applyStep(s); return; }
+  show(cur - 1, "max");
+}
+function show(i, step) {
   cur = Math.max(0, Math.min(slides.length - 1, i));
+  const ss = slides[cur];
+  if (ss.dataset.steps) { ss._step = step === "max" ? +ss.dataset.steps : 0; }
+  applyStep(ss);
   slides.forEach((s, j) => s.classList.toggle("on", j === cur));
   document.getElementById("count").textContent = (cur + 1) + " / " + slides.length;
   document.getElementById("prog").style.width = ((cur + 1) / slides.length * 100) + "%";
@@ -760,12 +880,12 @@ function show(i) {
 }
 function fromHash() { const n = parseInt(location.hash.slice(1)); show(isNaN(n) ? 0 : n - 1); }
 window.addEventListener("hashchange", fromHash);
-document.getElementById("prev").onclick = () => show(cur - 1);
-document.getElementById("next").onclick = () => show(cur + 1);
+document.getElementById("prev").onclick = prev;
+document.getElementById("next").onclick = next;
 document.addEventListener("keydown", e => {
   if (e.target.closest("input,textarea")) return;
-  if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); show(cur + 1); }
-  if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); next(); }
+  if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); prev(); }
   if (e.key === "Home") show(0);
   if (e.key === "End") show(slides.length - 1);
   if (e.key === "t" || e.key === "T") document.body.classList.toggle("trainer");
@@ -773,7 +893,7 @@ document.addEventListener("keydown", e => {
 // swipe
 let tx = null;
 document.addEventListener("touchstart", e => tx = e.touches[0].clientX, {passive: true});
-document.addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 70) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+document.addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 70) { dx < 0 ? next() : prev(); } tx = null; });
 
 // copy buttons
 document.querySelectorAll(".prompt .copy").forEach(b => b.addEventListener("click", async e => {
