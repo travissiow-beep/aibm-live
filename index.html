@@ -106,6 +106,9 @@ section.divider .notes{color:#4a3b00}
 .navbtns{position:fixed;bottom:16px;right:16px;display:flex;gap:8px;z-index:10}
 .navbtns button{width:52px;height:52px;border-radius:50%;border:none;background:var(--navy);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .navbtns button:hover{background:var(--navy2)}
+.src{margin-top:16px;font-size:13px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);padding-top:8px}
+.src b{color:var(--navy)}
+.src a{color:var(--navy2);margin-right:4px}
 /* step reveal */
 [data-step]{opacity:0;transform:translateY(14px) scale(.97);transition:opacity .55s ease,transform .55s ease,box-shadow .4s}
 [data-step].shown{opacity:1;transform:none}
@@ -295,7 +298,7 @@ Use Singapore context, SGD and British spelling.</div>
   </div>
   <div class="nest n1" data-step="1">
    <h4>Artificial Intelligence <span class="yr">1950's</span></h4>
-   <div class="d">Simulate a human in learning, inferring and reasoning.</div>
+   <div class="d">Simulate a human in learning, inferring and reasoning. The term was coined for the 1956 Dartmouth workshop <sup>[1]</sup>.</div>
    <div class="nest n2" data-step="2">
     <h4>Machine Learning <span class="yr">2010's</span> <span class="shapes">🟦🔴🔺🟦🔴🔺<span class="qm">?</span></span></h4>
     <div class="d">Learning from data and identifying patterns <b>without being programmed</b>.</div>
@@ -315,12 +318,16 @@ Use Singapore context, SGD and British spelling.</div>
       </div>
       <div class="fake" data-step="6">
        <span class="m">Audio Model</span><span class="m">Video Model</span><span class="arr">→</span><span class="df">Deep Fakes</span>
-       <div class="q2">⚠️ Would you recognise a fake video call from your CEO asking you to transfer money urgently?</div>
+       <div class="q2">⚠️ Would you recognise a fake video call from your CEO asking you to transfer money urgently? In 2024 an Arup employee in Hong Kong paid out about US$25M after exactly that <sup>[2]</sup>.</div>
       </div>
      </div>
     </div>
    </div>
   </div>
+ </div>
+ <div class="src" data-step="6"><b>Sources:</b>
+  [1] <a href="https://home.dartmouth.edu/about/artificial-intelligence-ai-coined-dartmouth" target="_blank" rel="noopener">Dartmouth: "Artificial Intelligence" coined at Dartmouth</a>
+  [2] <a href="https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/" target="_blank" rel="noopener">Fortune: Arup deepfake scam, May 2024</a>
  </div>
  <div class="notes">Press → to build the diagram one layer at a time (6 steps); the slide moves on after the last one. Pause at each layer and ask a question:
 (1) "When do you think AI started?" Most people guess 2020; the answer is 1956 (Dartmouth).
@@ -346,11 +353,18 @@ Use Singapore context, SGD and British spelling.</div>
  <span class="tag">🎯 Assessed · LG54</span>
  <h2>Business benefits of AI innovation</h2>
  <div class="grid g5">
-  <div class="card y"><h3>Enhance product features</h3><p>e.g. Tesla Autopilot</p><div class="ex">Bencoolen: an AI concierge for event guests</div></div>
-  <div class="card y"><h3>Optimize internal operations</h3><p>e.g. Amazon warehouse robots</p><div class="ex">Bencoolen: auto-scheduling of staff and room set-ups</div></div>
-  <div class="card y"><h3>Improve decision-making</h3><p>e.g. market and risk analysis</p><div class="ex">Bencoolen: pricing by season from booking data</div></div>
-  <div class="card y"><h3>Create new products</h3><p>e.g. personalised fashion</p><div class="ex">Bencoolen: AI-designed themed wedding packages</div></div>
-  <div class="card y"><h3>Free workers for creativity</h3><p>e.g. chatbots handle routine</p><div class="ex">Bencoolen: a chatbot answers FAQs, so sales staff focus on site visits</div></div>
+  <div class="card y"><h3>Enhance product features</h3><p>e.g. <b>Tesla Autopilot</b>: semi-autonomous driver assistance <sup>[1]</sup></p><div class="ex">Bencoolen: an AI concierge for event guests</div></div>
+  <div class="card y"><h3>Optimize internal operations</h3><p>e.g. <b>Amazon</b> has deployed 750,000+ warehouse robots <sup>[2]</sup></p><div class="ex">Bencoolen: auto-scheduling of staff and room set-ups</div></div>
+  <div class="card y"><h3>Improve decision-making</h3><p>e.g. <b>JPMorgan</b> uses AI to assess fraud and risk before payments go out <sup>[3]</sup></p><div class="ex">Bencoolen: pricing by season from booking data</div></div>
+  <div class="card y"><h3>Create new products</h3><p>e.g. <b>Stitch Fix</b> personalises clothing picks from each client's style data <sup>[4]</sup></p><div class="ex">Bencoolen: AI-designed themed wedding packages</div></div>
+  <div class="card y"><h3>Free workers for creativity</h3><p>e.g. <b>Klarna</b>'s AI assistant handled 2/3 of customer chats in its first month <sup>[5]</sup></p><div class="ex">Bencoolen: a chatbot answers FAQs, so sales staff focus on site visits</div></div>
+ </div>
+ <div class="src"><b>Sources:</b>
+  [1] <a href="https://www.tesla.com/en_au/support/autopilot" target="_blank" rel="noopener">Tesla: Autopilot support</a>
+  [2] <a href="https://www.aboutamazon.com/news/operations/amazon-robotics-robots-fulfillment-center" target="_blank" rel="noopener">About Amazon: robotics in fulfillment centers</a>
+  [3] <a href="https://www.jpmorgan.com/payments/newsroom/fraud-frontlines-pay-it-forward" target="_blank" rel="noopener">J.P. Morgan Payments: AI fraud prevention</a>
+  [4] <a href="https://algorithms-tour.stitchfix.com" target="_blank" rel="noopener">Stitch Fix: Algorithms tour</a>
+  [5] <a href="https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/" target="_blank" rel="noopener">Klarna press release, Feb 2024</a>
  </div>
  <div class="notes">Assessment item: the 5 benefits + an example. Learners should remember the LG example (Tesla, Amazon…) AND their own.</div>
 </section>
@@ -735,7 +749,11 @@ Tone: Factual and concise. Say "not found" rather than guessing.</div>
   <div class="card y"><h3>✅ Accountability</h3><p>Assign responsibility.</p><div class="ex">A named person signs off AI-drafted proposals.</div></div>
   <div class="card y"><h3>🔒 Privacy protection</h3><p>Safeguard data.</p><div class="ex">No guest lists in public AI tools.</div></div>
  </div>
- <div class="card n" style="margin-top:16px"><h3>In Singapore</h3><p>PDPA (personal data) · IMDA's Model AI Governance Framework · see the "CHATGPT hacking incident" post on the Padlet for a real case of why privacy matters.</p></div>
+ <div class="card n" style="margin-top:16px"><h3>In Singapore</h3><p>PDPA (personal data) <sup>[1]</sup> · the Model AI Governance Framework for Generative AI from IMDA and the AI Verify Foundation (May 2024) <sup>[2]</sup> · see the "CHATGPT hacking incident" post on the Padlet for a real case of why privacy matters.</p></div>
+ <div class="src"><b>Sources:</b>
+  [1] <a href="https://www.pdpc.gov.sg/overview-of-pdpa/the-legislation/personal-data-protection-act" target="_blank" rel="noopener">PDPC: Personal Data Protection Act</a>
+  [2] <a href="https://aiverifyfoundation.sg/resources/mgf-gen-ai/" target="_blank" rel="noopener">AI Verify Foundation: Model AI Governance Framework for Generative AI</a>
+ </div>
 </section>
 
 <section class="slide" data-title="Activity 4 · 1-page plan" data-timer="10">
