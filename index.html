@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIBM Live · Iconic Locations</title>
+<style>
+:root{
+  --navy:#1B2F5E; --navy2:#24407e; --yellow:#F5B800; --ink:#1a1f2b; --muted:#5b6475;
+  --bg:#f5f7fb; --card:#ffffff; --line:#dde3ee; --green:#1f8a4c; --red:#c0392b;
+  --s1:#E8702A; --s2:#D9B01E; --s3:#8FB120; --s4:#43911F; --s5:#1B6B25;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--navy2)}
+/* top bar */
+.bar{position:fixed;top:0;left:0;right:0;height:52px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:0 16px;z-index:10}
+.bar .brand{font-weight:700;letter-spacing:.3px}
+.bar .brand b{color:var(--yellow)}
+.bar .sp{flex:1}
+.bar button,.bar a.btn{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none}
+.bar button:hover,.bar a.btn:hover{background:rgba(255,255,255,.12)}
+.bar .count{font-variant-numeric:tabular-nums;font-size:14px;opacity:.85}
+.prog{position:fixed;top:52px;left:0;height:4px;background:var(--yellow);z-index:10;transition:width .2s}
+/* menu */
+#menu{position:fixed;top:56px;right:0;bottom:0;width:min(360px,100%);background:#fff;border-left:1px solid var(--line);overflow:auto;z-index:20;transform:translateX(100%);transition:transform .2s;padding:8px 0}
+#menu.open{transform:none}
+#menu a{display:block;padding:8px 18px;text-decoration:none;color:var(--ink);font-size:14px;border-left:4px solid transparent}
+#menu a.sec{font-weight:700;color:var(--navy);margin-top:8px}
+#menu a.cur{border-left-color:var(--yellow);background:#fff8e1}
+/* slides */
+main{position:absolute;top:56px;left:0;right:0;bottom:0;overflow:auto}
+section.slide{display:none;min-height:100%;padding:40px clamp(18px,5vw,80px) 90px;max-width:1280px;margin:0 auto}
+section.slide.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+h1{font-size:clamp(30px,4.4vw,58px);line-height:1.1;margin:0 0 14px;color:var(--navy)}
+h2{font-size:clamp(24px,3vw,40px);line-height:1.15;margin:0 0 18px;color:var(--navy)}
+h3{font-size:clamp(17px,1.6vw,22px);margin:0 0 8px;color:var(--navy)}
+p,li{font-size:clamp(16px,1.45vw,21px);line-height:1.5}
+.lead{font-size:clamp(18px,1.8vw,26px);color:var(--muted)}
+.tag{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:700;font-size:13px;padding:4px 10px;border-radius:99px;margin-bottom:14px;letter-spacing:.4px;text-transform:uppercase}
+.tag.lo{background:#e6ecf8}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g5{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 1px 2px rgba(20,30,60,.04)}
+.card p{margin:.3em 0 0;font-size:clamp(15px,1.25vw,18px)}
+.card .ex{color:var(--muted);font-size:clamp(14px,1.15vw,16px);margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.card.y{border-top:5px solid var(--yellow)}
+.card.n{background:var(--navy);color:#fff;border:none}
+.card.n h3{color:var(--yellow)}
+.big-num{font-size:34px;font-weight:800;color:var(--yellow);line-height:1}
+/* divider slides */
+section.divider{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;max-width:none;display:none;align-items:center}
+section.divider.on{display:flex}
+section.divider .in{max-width:1100px;margin:0 auto;width:100%}
+section.divider h1{color:#fff}
+section.divider .lead{color:#cfd8ee}
+section.divider .tag{background:var(--yellow)}
+/* steps */
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:12px 14px 12px 58px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--yellow);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px}
+.plan5 .row{color:#fff;border-radius:12px;padding:14px 20px;margin-bottom:8px;font-size:clamp(17px,1.7vw,24px)}
+.plan5 .row b{font-weight:800;letter-spacing:.5px}
+/* prompt boxes */
+.prompt{position:relative;background:#0f1a33;color:#e9eefb;border-radius:12px;padding:16px 18px 16px;margin:12px 0;font-family:Consolas,"Cascadia Mono",Menlo,monospace;font-size:clamp(13px,1.1vw,16px);line-height:1.55;white-space:pre-wrap}
+.prompt .copy{position:absolute;top:10px;right:10px;background:var(--yellow);color:var(--navy);border:none;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer;font-family:"Segoe UI",sans-serif;font-size:13px}
+.prompt .copy.done{background:#7bd88f}
+.prompt .hl{color:var(--yellow);font-weight:700}
+.prompt-label{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:16px}
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--navy);border-radius:12px;padding:6px 10px;margin:4px 0 14px}
+.timer .t{font-variant-numeric:tabular-nums;font-weight:800;font-size:26px;color:var(--navy);min-width:86px;text-align:center}
+.timer.end{border-color:var(--red)} .timer.end .t{color:var(--red)}
+.timer button{border:none;background:var(--navy);color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:14px}
+.timer button.ghost{background:#e6ecf8;color:var(--navy)}
+/* reveal */
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;cursor:pointer}
+.q .qq{font-weight:600;font-size:clamp(16px,1.4vw,20px)}
+.q .qq::before{content:"Q ";color:var(--yellow);font-weight:800}
+.q .a{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);color:var(--green);font-size:clamp(15px,1.3vw,19px)}
+.q.open .a{display:block}
+.q .hint{float:right;font-size:12px;color:var(--muted)}
+.q.open .hint{display:none}
+/* tables */
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;font-size:clamp(14px,1.2vw,17px)}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff}
+tr.brk td{background:#fff8e1;color:var(--muted)}
+/* roles */
+.role{text-align:center}
+.role .ico{font-size:40px}
+/* trainer notes */
+.notes{display:none;margin-top:24px;background:#fff8e1;border:1px dashed #d8a700;border-radius:12px;padding:12px 16px;font-size:15px;color:#4a3b00}
+.notes::before{content:"Trainer notes";display:block;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
+body.trainer .notes{display:block}
+section.divider .notes{color:#4a3b00}
+.chip{display:inline-block;background:#e6ecf8;color:var(--navy);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600;margin:2px 4px 2px 0}
+.post{border-left:5px solid var(--yellow);background:#fff;padding:10px 14px;border-radius:8px;margin-top:14px;font-size:clamp(15px,1.25vw,18px)}
+.post::before{content:"📌 Post on Padlet: ";font-weight:700;color:var(--navy)}
+.qr{background:#fff;padding:10px;border-radius:12px;display:inline-block}
+.qr img{display:block;width:160px;height:160px}
+.navbtns{position:fixed;bottom:16px;right:16px;display:flex;gap:8px;z-index:10}
+.navbtns button{width:52px;height:52px;border-radius:50%;border:none;background:var(--navy);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.navbtns button:hover{background:var(--navy2)}
+@media (max-width:700px){
+  .bar .brand span{display:none}
+  section.slide{padding-top:24px}
+  .navbtns button{width:46px;height:46px}
+}
+@media print{.bar,.prog,.navbtns,#menu{display:none} main{position:static} section.slide{display:block!important;page-break-after:always}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="brand"><b>AIBM</b> Live <span>· Gen AI for Efficient Business Management</span></div>
+  <div class="sp"></div>
+  <span class="count" id="count"></span>
+  <a class="btn" id="padletBtn" target="_blank" rel="noopener">Padlet ↗</a>
+  <button id="menuBtn" aria-label="Slide list">☰</button>
+</div>
+<div class="prog" id="prog"></div>
+<nav id="menu"></nav>
+<main id="main">
+
+<!-- ================= OPENING ================= -->
+<section class="slide divider" data-sec="Opening" data-title="Welcome">
+ <div class="in">
+  <span class="tag">Iconic Locations · The Bencoolen</span>
+  <h1>Generative AI for Efficient Business Management</h1>
+  <p class="lead">One day. Hands-on. Built around your venue.</p>
+  <div class="grid g2" style="margin-top:28px;align-items:center">
+   <div>
+    <p style="color:#fff">Follow along on your own laptop or phone:</p>
+    <p style="color:var(--yellow);font-weight:700;font-size:22px;word-break:break-all" class="deckurl"></p>
+    <p style="color:#cfd8ee">Class Padlet: <a style="color:#fff" class="padlet" target="_blank" rel="noopener">open Padlet ↗</a></p>
+   </div>
+   <div><div class="qr"><img id="qrImg" alt="QR code to this deck"></div></div>
+  </div>
+  <div class="notes">Open with the QR on screen while people settle. Ask everyone to open the deck and the Padlet on their device. Use → / ← or the buttons to move.</div>
+ </div>
+</section>
+
+<section class="slide" data-title="Today's plan">
+ <span class="tag">Run sheet</span>
+ <h2>Today's plan</h2>
+ <table>
+  <tr><th style="width:130px">Time</th><th>What we do</th><th>You will make</th></tr>
+  <tr><td>9:00</td><td>Introduction · your AI habits</td><td>Personal AI instructions</td></tr>
+  <tr><td>9:40</td><td>LU1: Gen AI &amp; business innovation</td><td>Checkpoint 1</td></tr>
+  <tr class="brk"><td>10:30</td><td colspan="2">Break</td></tr>
+  <tr><td>10:45</td><td><b>Activity 1:</b> Prompt framework → build a website (groups)</td><td>The Bencoolen event landing page</td></tr>
+  <tr class="brk"><td>12:15</td><td colspan="2">Lunch</td></tr>
+  <tr><td>13:15</td><td><b>Activity 2:</b> Multi-AI deep research → Notebook</td><td>Competitor SWOT</td></tr>
+  <tr><td>14:30</td><td>LU2: AI Innovation Action Plan · user journey</td><td>Opportunity doc · Checkpoint 2</td></tr>
+  <tr class="brk"><td>15:15</td><td colspan="2">Break</td></tr>
+  <tr><td>15:25</td><td>LU3: integrate, best practice &amp; ethics</td><td>1-page plan · Checkpoint 3</td></tr>
+  <tr><td>15:55</td><td>Revision + website showcase</td><td></td></tr>
+  <tr><td><b>16:30</b></td><td colspan="2"><b>Written assessment</b></td></tr>
+ </table>
+ <div class="notes">The day is built backwards from the 4:30 pm assessment. Everything the revision covers is marked with a 🎯 tag on the slides.</div>
+</section>
+
+<section class="slide" data-title="Learning units">
+ <span class="tag">What you'll learn</span>
+ <h2>Three learning units, one running case</h2>
+ <div class="grid g3">
+  <div class="card y"><div class="big-num">LU1</div><h3>Gen AI &amp; business innovation</h3><p>What Gen AI can do, and the business benefits of AI innovation.</p></div>
+  <div class="card y"><div class="big-num">LU2</div><h3>Find &amp; design opportunities</h3><p>The 5-step AI Innovation Action Plan: identify, associate, innovate.</p></div>
+  <div class="card y"><div class="big-num">LU3</div><h3>Integrate responsibly</h3><p>Digital frameworks, best practices and ethical guidelines.</p></div>
+ </div>
+ <div class="card n" style="margin-top:18px">
+  <h3>Our running case</h3>
+  <p><b>The Bencoolen</b> wants to win more corporate events and weddings against other Singapore venues. Every activity today builds toward that goal.</p>
+ </div>
+ <div class="notes">Show the official LO1–LO3 wording from the Learner's Guide here. The running case keeps every activity relevant to the learners' own work.</div>
+</section>
+
+<section class="slide" data-title="Your AI habits matter">
+ <span class="tag">Introduction</span>
+ <h2>Your habits decide your results</h2>
+ <p class="lead">The same AI gives very different answers to different users. Good habits matter more than the tool.</p>
+ <div class="grid g3" style="margin-top:14px">
+  <div class="card"><h3>1 · Feed it quality</h3><p>Give it good data, context and sources. Rubbish in, rubbish out.</p></div>
+  <div class="card"><h3>2 · Let it ask</h3><p>"Clarify with me if anything is unclear."</p></div>
+  <div class="card"><h3>3 · Align first</h3><p>"Before you answer, check your understanding with me."</p></div>
+  <div class="card"><h3>4 · New topic, new chat</h3><p>Old conversations pollute new answers.</p></div>
+  <div class="card"><h3>5 · Verify</h3><p>Check facts, figures and sources. You own the output.</p></div>
+  <div class="card"><h3>6 · Protect data</h3><p>No client names, contracts or personal data in public AI tools.</p></div>
+ </div>
+ <div class="notes">This is your own introduction segment; tell your stories here. Habit 6 links to the Privacy guideline in LU3, and habit 5 to Accountability.</div>
+</section>
+
+<section class="slide" data-title="Set your AI habits" data-timer="8">
+ <span class="tag">Quick win · 8 min</span>
+ <h2>Make the habits automatic</h2>
+ <div class="timer"></div>
+ <ol class="steps">
+  <li>Open ChatGPT → <b>Settings → Personalization → Custom instructions</b>. In Gemini, use <b>Saved info</b>; in Claude, <b>Settings → Profile</b>.</li>
+  <li>Paste the text below and add one line about your role.</li>
+  <li>Test it: ask "Help me plan a corporate event." Does it ask you questions first?</li>
+ </ol>
+ <div class="prompt"><button class="copy">Copy</button>I work at Iconic Locations (The Bencoolen), a Singapore event venue. My role is <span class="hl">[your role]</span>.
+Provide me with quality data and relevant sources.
+Clarify with me if anything is unclear.
+Before you answer, do a quick check with me to ensure our understanding is aligned.
+Use Singapore context, SGD and British spelling.</div>
+ <div class="post">"One task I would hand to AI tomorrow is…"</div>
+</section>
+
+<!-- ================= LU1 ================= -->
+<section class="slide divider" data-sec="LU1" data-title="LU1 · Gen AI & business innovation">
+ <div class="in">
+  <span class="tag">Learning Unit 1</span>
+  <h1>Generative AI &amp; business innovation</h1>
+  <p class="lead">What it can do, how it works, and why businesses use it.</p>
+ </div>
+</section>
+
+<section class="slide" data-title="Gen AI technologies">
+ <span class="tag">🎯 Assessed · LG50</span>
+ <h2>Generative AI technologies: the applications</h2>
+ <div class="grid g5">
+  <div class="card y"><h3>Text generation</h3><div class="ex">Event proposals, enquiry replies, social posts</div></div>
+  <div class="card y"><h3>Image creation</h3><div class="ex">Venue mood boards, wedding décor concepts</div></div>
+  <div class="card y"><h3>Code writing</h3><div class="ex">Landing pages and booking forms (Activity 1!)</div></div>
+  <div class="card y"><h3>Summarization</h3><div class="ex">Long contracts, guest feedback, competitor reports</div></div>
+  <div class="card y"><h3>Translation</h3><div class="ex">Menus and info packs for overseas clients</div></div>
+ </div>
+ <p style="margin-top:18px"><b>Tools:</b> <span class="chip">ChatGPT</span><span class="chip">Gemini</span><span class="chip">Copilot</span><span class="chip">Meta AI</span><span class="chip">DALL·E</span><span class="chip">Midjourney</span><span class="chip">Claude</span><span class="chip">GitHub Copilot</span></p>
+ <div class="notes">Assessment item: be able to list the 5 applications. Ask the room for one example from their own job for each.</div>
+</section>
+
+<section class="slide" data-title="How it works">
+ <span class="tag">LU1</span>
+ <h2>How Gen AI works, in one slide</h2>
+ <div class="grid g3">
+  <div class="card"><div class="big-num">1</div><h3>Learns patterns</h3><p>It is trained on huge amounts of text, images and code using machine learning and deep learning.</p></div>
+  <div class="card"><div class="big-num">2</div><h3>Predicts</h3><p>It generates the most likely next word or pixel, based on your prompt.</p></div>
+  <div class="card"><div class="big-num">3</div><h3>Doesn't "know"</h3><p>So it can sound confident and still be wrong (a hallucination). That's why habit 5 is <i>verify</i>.</p></div>
+ </div>
+ <div class="card n" style="margin-top:16px"><h3>Narrow → Broad → Super AI</h3><p>Today's tools are <b>narrow</b>: good at specific tasks. <b>Broad</b> (general) AI and <b>Super</b> AI are still future concepts. See the Learner's Guide for the full definitions.</p></div>
+ <div class="notes">This condenses the ML / DL / GAN and AI-types slides in LG v1.1. Point learners to those pages for reading; don't spend more than 10 minutes here.</div>
+</section>
+
+<section class="slide" data-title="Business benefits">
+ <span class="tag">🎯 Assessed · LG54</span>
+ <h2>Business benefits of AI innovation</h2>
+ <div class="grid g5">
+  <div class="card y"><h3>Enhance product features</h3><p>e.g. Tesla Autopilot</p><div class="ex">Bencoolen: an AI concierge for event guests</div></div>
+  <div class="card y"><h3>Optimize internal operations</h3><p>e.g. Amazon warehouse robots</p><div class="ex">Bencoolen: auto-scheduling of staff and room set-ups</div></div>
+  <div class="card y"><h3>Improve decision-making</h3><p>e.g. market and risk analysis</p><div class="ex">Bencoolen: pricing by season from booking data</div></div>
+  <div class="card y"><h3>Create new products</h3><p>e.g. personalised fashion</p><div class="ex">Bencoolen: AI-designed themed wedding packages</div></div>
+  <div class="card y"><h3>Free workers for creativity</h3><p>e.g. chatbots handle routine</p><div class="ex">Bencoolen: a chatbot answers FAQs, so sales staff focus on site visits</div></div>
+ </div>
+ <div class="notes">Assessment item: the 5 benefits + an example. Learners should remember the LG example (Tesla, Amazon…) AND their own.</div>
+</section>
+
+<section class="slide" data-title="Quick-fire: which benefit?">
+ <span class="tag">Game · 5 min</span>
+ <h2>Quick-fire: which benefit is it?</h2>
+ <p class="lead">Shout it out, then click to check.</p>
+ <div class="q"><span class="hint">click to reveal</span><div class="qq">An AI reads 300 guest reviews and tells management which complaints to fix first.</div><div class="a">Improve decision-making</div></div>
+ <div class="q"><span class="hint">click to reveal</span><div class="qq">The venue launches a "design your own heritage wedding" AI planner as a paid add-on.</div><div class="a">Create new products</div></div>
+ <div class="q"><span class="hint">click to reveal</span><div class="qq">A WhatsApp bot answers "Is there parking?" so the events team can call hot leads.</div><div class="a">Free workers for creativity</div></div>
+ <div class="q"><span class="hint">click to reveal</span><div class="qq">AI forecasts F&amp;B quantities per event to cut food waste and cost.</div><div class="a">Optimize internal operations</div></div>
+ <div class="q"><span class="hint">click to reveal</span><div class="qq">Event clients get an AI-generated 3D walkthrough of their set-up before booking.</div><div class="a">Enhance product features</div></div>
+</section>
+
+<section class="slide" data-title="Checkpoint 1">
+ <span class="tag">✅ Checkpoint 1</span>
+ <h2>Checkpoint 1: can you recall?</h2>
+ <div class="q"><span class="hint">click to reveal</span><div class="qq">Name the 5 applications of Generative AI technologies.</div><div class="a">Text generation · Image creation · Code writing · Summarization · Translation</div></div>
+ <div class="q"><span class="hint">click to reveal</span><div class="qq">List the 5 business benefits of AI innovation.</div><div class="a">Enhance product features · Optimize internal operations · Improve decision-making · Create new products · Free workers for creativity</div></div>
+ <div class="q"><span class="hint">click to reveal</span><div class="qq">Give one real-world example used in the course for "Optimize internal operations".</div><div class="a">AI robots in Amazon warehouses streamline logistics and reduce errors and costs.</div></div>
+</section>
+
+<!-- ================= ACTIVITY 1 ================= -->
+<section class="slide divider" data-sec="Activity 1" data-title="Activity 1 · Prompt → Website">
+ <div class="in">
+  <span class="tag">Activity 1 · Peer learning in groups · 90 min</span>
+  <h1>Prompt engineering → build a website</h1>
+  <p class="lead">Learn the prompt framework by using it to build The Bencoolen's event landing page.</p>
+  <div class="notes">Benefit links: this is "Code writing" + "Free workers for creativity". Form groups of 3–4 now.</div>
+ </div>
+</section>
+
+<section class="slide" data-title="The prompt framework">
+ <span class="tag">Prompt framework</span>
+ <h2>The 6-part prompt framework</h2>
+ <div class="grid g3">
+  <div class="card y"><h3>👤 Persona</h3><p>Who should the AI be?</p><div class="ex">"You are a senior web designer for luxury venues."</div></div>
+  <div class="card y"><h3>🧭 Context</h3><p>The background and the goal.</p><div class="ex">"The Bencoolen is a heritage event venue in Singapore…"</div></div>
+  <div class="card y"><h3>✅ Task</h3><p>The exact job to do.</p><div class="ex">"Build a one-page landing page for corporate events."</div></div>
+  <div class="card y"><h3>📐 Format</h3><p>The shape of the output.</p><div class="ex">"A single HTML file, mobile-friendly, 5 sections."</div></div>
+  <div class="card y"><h3>💡 Example</h3><p>Show what good looks like.</p><div class="ex">"Style similar to a boutique hotel site: clean, lots of photos."</div></div>
+  <div class="card y"><h3>🎨 Tone</h3><p>The voice and feel.</p><div class="ex">"Elegant, warm, confident. No jargon."</div></div>
+ </div>
+ <div class="notes">This matches the Padlet "Prompt Engineering" template. Memory hook: People Can Totally Follow Every Tip.</div>
+</section>
+
+<section class="slide" data-title="Weak vs framework prompt">
+ <span class="tag">Demo</span>
+ <h2>Same tool, different prompt</h2>
+ <div class="grid g2">
+  <div>
+   <div class="prompt-label">❌ Weak prompt</div>
+   <div class="prompt"><button class="copy">Copy</button>Make a website for an event venue.</div>
+   <p>The result is generic: a random name, a stock layout, and nothing about us.</p>
+  </div>
+  <div>
+   <div class="prompt-label">✅ Framework prompt</div>
+   <div class="prompt"><button class="copy">Copy</button><span class="hl">Persona:</span> You are a senior web designer for luxury venues.
+<span class="hl">Context:</span> The Bencoolen is a heritage event venue in Singapore run by Iconic Locations. We want more corporate events and weddings.
+<span class="hl">Task:</span> Build a one-page landing page for corporate event enquiries.
+<span class="hl">Format:</span> One HTML file, mobile-friendly: hero, spaces, packages, testimonials, enquiry form.
+<span class="hl">Example:</span> Clean like a boutique hotel website.
+<span class="hl">Tone:</span> Elegant, warm, confident.</div>
+  </div>
+ </div>
+ <div class="notes">Run both live in Claude (Artifacts) side by side. Ask: "What exactly made the difference?"</div>
+</section>
+
+<section class="slide" data-title="Group roles">
+ <span class="tag">Peer learning</span>
+ <h2>Your group roles (rotate every round)</h2>
+ <div class="grid g4">
+  <div class="card role"><div class="ico">⌨️</div><h3>Prompter</h3><p>Types the prompt. Rotates each round, so everyone gets a turn.</p></div>
+  <div class="card role"><div class="ico">✅</div><h3>Framework checker</h3><p>Ticks off all 6 parts before anyone hits Enter.</p></div>
+  <div class="card role"><div class="ico">📱</div><h3>Tester</h3><p>Opens the site on a phone: does it work, and does it look like us?</p></div>
+  <div class="card role"><div class="ico">🎤</div><h3>Presenter</h3><p>Explains your prompt choices during peer review and the showcase.</p></div>
+ </div>
+ <p style="margin-top:14px"><b>Tools (pick one):</b> <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> (recommended, uses Artifacts) · <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini Canvas</a> · <a href="https://copilot.microsoft.com" target="_blank" rel="noopener">Copilot</a> · <a href="https://www.wix.com/" target="_blank" rel="noopener">Wix (AI site builder)</a></p>
+</section>
+
+<section class="slide" data-title="Warm-up: enquiry email" data-timer="10">
+ <span class="tag">Warm-up · pairs · 10 min</span>
+ <h2>Warm-up: reply to an event enquiry</h2>
+ <div class="timer"></div>
+ <ol class="steps">
+  <li>Each person fills in the template and runs it in any AI.</li>
+  <li>Swap with your partner, who scores it out of 6 (one point per framework part) and suggests 1 improvement.</li>
+  <li>The group picks the best email.</li>
+ </ol>
+ <div class="prompt"><button class="copy">Copy</button>Persona: You are <span class="hl">[role]</span> at The Bencoolen.
+Context: A client <span class="hl">[company]</span> enquired about <span class="hl">[event type, pax, date]</span>.
+Task: Write a reply email that <span class="hl">[goal, e.g. books a site visit]</span>.
+Format: <span class="hl">[length, structure, subject line]</span>
+Example: <span class="hl">[paste a past email you liked, or describe one]</span>
+Tone: <span class="hl">[e.g. warm, professional]</span></div>
+ <div class="post">Your group's best prompt, in the "Prompt Engineering" section</div>
+</section>
+
+<section class="slide" data-title="Build · Round 1 & 2" data-timer="25">
+ <span class="tag">Build · 25 min</span>
+ <h2>Round 1 → Round 2: feel the difference</h2>
+ <div class="timer"></div>
+ <div class="grid g2">
+  <div>
+   <h3>Round 1 · basic (5 min)</h3>
+   <div class="prompt"><button class="copy">Copy</button>Create a landing page for The Bencoolen event venue in Singapore.</div>
+   <p>Save the result. What's missing?</p>
+  </div>
+  <div>
+   <h3>Round 2 · full framework (20 min). New Prompter!</h3>
+   <div class="prompt"><button class="copy">Copy</button>Persona: You are an award-winning web designer for luxury hospitality brands.
+Context: The Bencoolen is a heritage event venue in Singapore run by Iconic Locations. Our target is <span class="hl">[corporate events / weddings]</span>. Our key selling points are <span class="hl">[3 points]</span>.
+Task: Build a one-page landing page that makes visitors submit an enquiry.
+Format: One HTML page, mobile-first, with sections: hero with tagline, our spaces, event packages, why choose us, testimonials, enquiry form (name, company, date, pax, event type).
+Example: Feels like a boutique heritage hotel website: generous white space, elegant serif headings.
+Tone: Elegant, warm, confident. Short sentences.</div>
+  </div>
+ </div>
+ <div class="notes">Groups personalise the [brackets]. Let them use their real knowledge of the venue; this is where they learn the most from each other.</div>
+</section>
+
+<section class="slide" data-title="Build · Round 3 refine" data-timer="15">
+ <span class="tag">Build · Round 3 · 15 min</span>
+ <h2>Round 3: refine like a pro</h2>
+ <div class="timer"></div>
+ <p>Don't start again. <b>Iterate</b> with one change per prompt. Copy any of these:</p>
+ <div class="grid g2">
+  <div class="prompt"><button class="copy">Copy</button>Use a colour palette of deep green, gold and ivory to match a heritage venue.</div>
+  <div class="prompt"><button class="copy">Copy</button>Add 3 realistic testimonials from a bank, a tech company and a wedding couple. Mark them as samples.</div>
+  <div class="prompt"><button class="copy">Copy</button>Make the enquiry form validate the email and show a thank-you message on submit.</div>
+  <div class="prompt"><button class="copy">Copy</button>Check this page on a 375px phone screen and fix anything that breaks.</div>
+  <div class="prompt"><button class="copy">Copy</button>Add a sticky "Book a site visit" button and an FAQ section with 5 questions.</div>
+  <div class="prompt"><button class="copy">Copy</button>Before changing anything, list 5 ways to make this page convert better and ask me which to apply.</div>
+ </div>
+ <div class="notes">The last prompt reinforces habit 3 (align first). Testers should open the page on their phones.</div>
+</section>
+
+<section class="slide" data-title="Peer review" data-timer="25">
+ <span class="tag">Peer review · 25 min</span>
+ <h2>Peer review: swap and improve</h2>
+ <div class="timer"></div>
+ <ol class="steps">
+  <li>Swap your site link <b>and</b> your Round 2 prompt with the next group (10 min).</li>
+  <li>Fill in the 3-point card below for them.</li>
+  <li>Get your card back and apply <b>one</b> piece of feedback (10 min).</li>
+  <li>Post your final link (5 min).</li>
+ </ol>
+ <div class="grid g3">
+  <div class="card y"><h3>👍 What works</h3><p>One thing we'd keep.</p></div>
+  <div class="card y"><h3>🧩 Framework gap</h3><p>Which of the 6 parts was weak or missing?</p></div>
+  <div class="card y"><h3>🔁 Try this prompt</h3><p>Write one refinement prompt for them.</p></div>
+ </div>
+ <div class="post">Your site link + group name in the "My Website" section</div>
+</section>
+
+<section class="slide divider" data-title="Lunch">
+ <div class="in"><span class="tag">12:15 – 13:15</span><h1>Lunch 🍱</h1><p class="lead">Keep your website tab open: you'll upgrade it this afternoon.</p></div>
+</section>
+
+<!-- ================= ACTIVITY 2 ================= -->
+<section class="slide divider" data-sec="Activity 2" data-title="Activity 2 · Multi-AI research">
+ <div class="in">
+  <span class="tag">Activity 2 · Groups · 75 min</span>
+  <h1>Multi-AI deep research → Notebook</h1>
+  <p class="lead">Use several AIs to research our competitors, then learn from all of it in one notebook.</p>
+  <div class="notes">Benefit links: "Improve decision-making". It also sets up LU2: the insights feed the opportunity doc.</div>
+ </div>
+</section>
+
+<section class="slide" data-title="Why more than one AI?">
+ <span class="tag">Why</span>
+ <h2>Why use more than one AI?</h2>
+ <div class="grid g3">
+  <div class="card"><h3>🔍 Different sources</h3><p>Each AI searches and weighs the web differently, so you get a wider picture.</p></div>
+  <div class="card"><h3>⚖️ Cross-checking</h3><p>Where they disagree is where hallucinations hide. Check those points.</p></div>
+  <div class="card"><h3>📚 Grounded answers</h3><p>A notebook answers <b>only from your sources</b>, with citations you can click.</p></div>
+ </div>
+ <div class="card n" style="margin-top:16px">
+  <h3>The workflow</h3>
+  <p>Research with 4 AIs → export the reports → load them into one notebook → ask it questions → turn the insights into action.</p>
+ </div>
+</section>
+
+<section class="slide" data-title="Step 1 · Research" data-timer="20">
+ <span class="tag">Step 1 · 20 min</span>
+ <h2>Step 1: each member takes a different AI</h2>
+ <div class="timer"></div>
+ <div class="grid g4">
+  <div class="card"><h3><a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a></h3><p>Turn on <b>Deep research</b></p></div>
+  <div class="card"><h3><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a></h3><p>Choose <b>Deep Research</b></p></div>
+  <div class="card"><h3><a href="https://www.perplexity.ai" target="_blank" rel="noopener">Perplexity</a></h3><p><b>Research</b> mode (cited)</p></div>
+  <div class="card"><h3><a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></h3><p>Turn on <b>Research</b> / web search</p></div>
+ </div>
+ <p>Everyone runs the <b>same</b> prompt:</p>
+ <div class="prompt"><button class="copy">Copy</button>Persona: You are a market analyst for the Singapore events and hospitality industry.
+Context: The Bencoolen (run by Iconic Locations) is a heritage event venue in Singapore competing for corporate events and weddings.
+Task: Research 3–5 competing Singapore venues for <span class="hl">[corporate events / weddings]</span>. For each, cover: positioning, spaces and capacity, packages and price signals, what reviews praise and criticise, digital presence, and any use of AI or technology.
+Format: A report with one table comparing all venues, then a short section on each venue, then the top 3 gaps in the market. Cite your sources with links.
+Tone: Factual and concise. Say "not found" rather than guessing.</div>
+ <div class="notes">If a free account has run out of deep research, use normal mode with web search. Deep research can take 5–10 minutes, so start it first and talk while it runs.</div>
+</section>
+
+<section class="slide" data-title="Step 2 · Into the notebook" data-timer="15">
+ <span class="tag">Step 2 · 15 min</span>
+ <h2>Step 2: put everything into one notebook</h2>
+ <div class="timer"></div>
+ <div class="grid g2">
+  <div class="card y">
+   <h3>Option A: <a href="https://notebooklm.google.com" target="_blank" rel="noopener">NotebookLM</a> (everyone)</h3>
+   <ol>
+    <li>Sign in with Google → <b>New notebook</b>.</li>
+    <li><b>Add sources</b>: upload each report as a PDF/Doc, or paste it as text.</li>
+    <li>Add 1 competitor's website link as a source too.</li>
+    <li>Rename it: "Bencoolen competitor analysis – Group X".</li>
+   </ol>
+  </div>
+  <div class="card y">
+   <h3>Option B: Microsoft 365 Copilot Notebook</h3>
+   <ol>
+    <li>Only if you have a work <b>M365 Copilot licence</b>.</li>
+    <li>Open Microsoft 365 Copilot → <b>Notebooks</b> → <b>New notebook</b>.</li>
+    <li>Add the reports as references (Word/PDF files, pages).</li>
+    <li>Same name and same questions as Option A.</li>
+   </ol>
+  </div>
+ </div>
+ <p><b>Export tips:</b> ChatGPT: Share → copy, or download. Gemini: Export to Docs. Perplexity: Export as PDF. Claude: copy the report into a Doc.</p>
+ <div class="post">Each report file in the "Multi-AI Research Reports" section</div>
+ <div class="notes">One person per group shares the notebook with the rest (NotebookLM → Share) so everyone can ask questions.</div>
+</section>
+
+<section class="slide" data-title="Step 3 · Interrogate" data-timer="20">
+ <span class="tag">Step 3 · 20 min</span>
+ <h2>Step 3: question your notebook</h2>
+ <div class="timer"></div>
+ <p>Each member asks at least 2 of these. Click the citations to check them.</p>
+ <div class="grid g2">
+  <div class="prompt"><button class="copy">Copy</button>Create a SWOT analysis of The Bencoolen against these competitors. Cite the source for each point.</div>
+  <div class="prompt"><button class="copy">Copy</button>Where do the reports disagree with each other? List each conflicting fact and which source says what.</div>
+  <div class="prompt"><button class="copy">Copy</button>What customer needs are NOT well served by any of these venues?</div>
+  <div class="prompt"><button class="copy">Copy</button>Suggest 3 new offerings The Bencoolen could launch, each with the evidence behind it.</div>
+ </div>
+ <p><b>Then generate one:</b> <span class="chip">🎧 Audio Overview (podcast)</span><span class="chip">🧠 Mind map</span><span class="chip">📄 Briefing doc</span></p>
+</section>
+
+<section class="slide" data-title="Step 4 · Debrief & upgrade" data-timer="15">
+ <span class="tag">Step 4 · 15 min</span>
+ <h2>Step 4: debrief and upgrade your website</h2>
+ <div class="timer"></div>
+ <div class="grid g2">
+  <div class="card">
+   <h3>Discuss as a group</h3>
+   <ul>
+    <li>Which AI found the most useful information? Which one invented something?</li>
+    <li>What did the notebook find that no single report showed?</li>
+    <li>Which insight surprised you?</li>
+   </ul>
+  </div>
+  <div>
+   <h3>Upgrade your Activity 1 site</h3>
+   <div class="prompt"><button class="copy">Copy</button>Add a "Why choose The Bencoolen" section to my landing page. Use these insights from our competitor research: <span class="hl">[paste 3–5 points from your SWOT]</span>. Keep the same design and tone.</div>
+  </div>
+ </div>
+ <div class="post">Your SWOT + the 1 most surprising insight in "Notebook SWOT &amp; Insights"</div>
+</section>
+
+<section class="slide" data-title="Use it for anything">
+ <span class="tag">Take it back to work</span>
+ <h2>The same workflow works for…</h2>
+ <div class="grid g3">
+  <div class="card"><h3>📄 Understanding a long document</h3><p>Upload a contract, policy or manual (try the Dyson manual on the Padlet) and ask: "Explain this to a new staff member", "What are the risks?", "Make a 10-question quiz."</p></div>
+  <div class="card"><h3>🚀 Scoping a new project</h3><p>Research the idea with several AIs, then ask the notebook: "What would it cost? What are the risks? Who has done it before?"</p></div>
+  <div class="card"><h3>🎓 Learning something new</h3><p>Load the top sources on a topic, generate an Audio Overview, and listen on your commute.</p></div>
+ </div>
+ <div class="notes">⚠️ Data habit: do not upload confidential contracts into personal accounts. Use company-approved tools (this links to Privacy in LU3).</div>
+</section>
+
+<!-- ================= LU2 ================= -->
+<section class="slide divider" data-sec="LU2" data-title="LU2 · AI Innovation Action Plan">
+ <div class="in">
+  <span class="tag">Learning Unit 2</span>
+  <h1>From insight to innovation</h1>
+  <p class="lead">Turn this morning's research into a real AI opportunity for The Bencoolen.</p>
+ </div>
+</section>
+
+<section class="slide" data-title="AI Innovation Action Plan">
+ <span class="tag">🎯 Assessed · LG72</span>
+ <h2>The AI Innovation Action Plan</h2>
+ <div class="plan5">
+  <div class="row" style="background:var(--s1)"><b>1 · IDENTIFY</b>: opportunities and challenges</div>
+  <div class="row" style="background:var(--s2)"><b>2 · ASSOCIATE</b>: brainstorm along the user journey</div>
+  <div class="row" style="background:var(--s3)"><b>3 · INNOVATE</b>: storyboard the innovation</div>
+  <div class="row" style="background:var(--s4)"><b>4 · INTEGRATE</b>: plan across the 5 considerations</div>
+  <div class="row" style="background:var(--s5)"><b>5 · LEARN</b>: experiment and iterate</div>
+ </div>
+ <p>Memory hook: <b>I</b>n <b>A</b>ll <b>I</b>deas, <b>I</b>terate &amp; <b>L</b>earn. You already did step 1 in Activity 2, and your website was a step 5 experiment!</p>
+</section>
+
+<section class="slide" data-title="Associate · the event journey">
+ <span class="tag">Step 2 · Associate</span>
+ <h2>Brainstorm along the client's journey</h2>
+ <table>
+  <tr><th>Enquiry</th><th>Site visit</th><th>Proposal</th><th>Event day</th><th>Follow-up</th></tr>
+  <tr><td>24/7 AI chat answers FAQs and captures leads</td><td>AI-generated 3D set-up preview</td><td>Proposal drafted by AI from the call notes</td><td>Smart guest check-in and wayfinding</td><td>AI summarises feedback into themes</td></tr>
+  <tr><td><i>Your idea…</i></td><td><i>Your idea…</i></td><td><i>Your idea…</i></td><td><i>Your idea…</i></td><td><i>Your idea…</i></td></tr>
+ </table>
+ <p style="margin-top:14px">Use your notebook: <i>"Where in the client journey do competitors fall short?"</i></p>
+ <div class="notes">Run 5 minutes of rapid group brainstorming, then each group picks ONE opportunity for the next activity. The systems thinking and user journey content from the LG fits here; refer to the LG pages.</div>
+</section>
+
+<section class="slide" data-title="User story & HMW">
+ <span class="tag">Step 2 → 3</span>
+ <h2>Frame it: user story + "How might we"</h2>
+ <div class="grid g2">
+  <div class="card y"><h3>User story</h3><p><b>As a</b> [user]<br><b>I want</b> [goal]<br><b>so that</b> [benefit].</p><div class="ex">As a corporate event planner, I want an instant quote and floor plan, so that I can get approval from my boss the same day.</div></div>
+  <div class="card y"><h3>How might we…?</h3><p>Turn the pain into an opportunity question.</p><div class="ex">How might we give event planners a same-day visual proposal without adding sales headcount?</div></div>
+ </div>
+ <div class="prompt"><button class="copy">Copy</button>(Ask your notebook) Based on these sources, write 3 user stories and 3 "How might we" questions for The Bencoolen's <span class="hl">[chosen opportunity]</span>.</div>
+</section>
+
+<section class="slide" data-title="Activity 3 · Opportunity doc" data-timer="25">
+ <span class="tag">Activity 3 · Groups · 25 min</span>
+ <h2>Activity 3: opportunity doc + storyboard</h2>
+ <div class="timer"></div>
+ <ol class="steps">
+  <li><b>Identify:</b> the problem and the evidence (from your notebook SWOT).</li>
+  <li><b>Associate:</b> where in the journey it happens, plus your user story.</li>
+  <li><b>Innovate:</b> a 6-frame storyboard of the AI solution in use (an AI image is optional).</li>
+ </ol>
+ <div class="prompt"><button class="copy">Copy</button>Create a 6-frame storyboard for this AI innovation at The Bencoolen: <span class="hl">[solution]</span>. User: <span class="hl">[user]</span>. For each frame give a one-line scene description and a caption. Show the before-pain in frame 1 and the result in frame 6.</div>
+ <div class="post">Your opportunity doc in the "Opportunity Docs" section</div>
+</section>
+
+<section class="slide" data-title="Checkpoint 2">
+ <span class="tag">✅ Checkpoint 2</span>
+ <h2>Checkpoint 2</h2>
+ <div class="q"><span class="hint">click to reveal</span><div class="qq">Name the 5 steps of the AI Innovation Action Plan, in order.</div><div class="a">Identify → Associate → Innovate → Integrate → Learn</div></div>
+ <div class="q"><span class="hint">click to reveal</span><div class="qq">In which step do you brainstorm along the user journey?</div><div class="a">Step 2: Associate</div></div>
+ <div class="q"><span class="hint">click to reveal</span><div class="qq">What do you produce in the "Innovate" step?</div><div class="a">A storyboard of the innovation</div></div>
+</section>
+
+<!-- ================= LU3 ================= -->
+<section class="slide divider" data-sec="LU3" data-title="LU3 · Integrate responsibly">
+ <div class="in">
+  <span class="tag">Learning Unit 3</span>
+  <h1>Integrate AI responsibly</h1>
+  <p class="lead">Step 4 (Integrate) and step 5 (Learn), done properly.</p>
+ </div>
+</section>
+
+<section class="slide" data-title="Digital frameworks">
+ <span class="tag">🎯 Assessed · LG68</span>
+ <h2>Digital frameworks for AI integration: the 5 considerations</h2>
+ <div class="grid g5">
+  <div class="card y"><h3>Strategic alignment</h3><p>Align AI with business goals; clear rollout and investment plan.</p><div class="ex">Does the chatbot support our "more corporate events" goal?</div></div>
+  <div class="card y"><h3>Data management</h3><p>Accurate, high-quality, compliant data.</p><div class="ex">Clean enquiry records; PDPA consent.</div></div>
+  <div class="card y"><h3>Technology setup</h3><p>Deploy models, build infrastructure, build expertise.</p><div class="ex">Which platform? Who maintains it?</div></div>
+  <div class="card y"><h3>People &amp; culture</h3><p>Train staff, define roles, encourage experimentation.</p><div class="ex">The sales team learns to work with the bot.</div></div>
+  <div class="card y"><h3>Governance &amp; ethics</h3><p>Ethical use, risk management, compliance.</p><div class="ex">Who checks AI quotes before they're sent?</div></div>
+ </div>
+ <div class="notes">Memory hook: <b>S</b>mart <b>D</b>ata <b>T</b>akes <b>P</b>eople &amp; <b>G</b>overnance. This is step 4 of the Action Plan.</div>
+</section>
+
+<section class="slide" data-title="Best practices">
+ <span class="tag">🎯 Assessed · LG101</span>
+ <h2>Best practices for using Generative AI</h2>
+ <div class="grid g3">
+  <div class="card y"><div class="big-num">🎯</div><h3>Strategic implementation</h3><p>Align with objectives.</p></div>
+  <div class="card y"><div class="big-num">📊</div><h3>Prioritize innovation areas</h3><p>Focus on value: impact before effort.</p></div>
+  <div class="card y"><div class="big-num">💡</div><h3>Foster an innovation culture</h3><p>Across products, services and workflows.</p></div>
+ </div>
+</section>
+
+<section class="slide" data-title="Ethical guidelines">
+ <span class="tag">🎯 Assessed · LG104</span>
+ <h2>Ethical guidelines for AI</h2>
+ <div class="grid g4">
+  <div class="card y"><h3>🔍 Transparency</h3><p>Explain decisions.</p><div class="ex">Tell guests when they're chatting with a bot.</div></div>
+  <div class="card y"><h3>⚖️ Fairness</h3><p>Avoid bias.</p><div class="ex">AI pricing must not disadvantage some clients.</div></div>
+  <div class="card y"><h3>✅ Accountability</h3><p>Assign responsibility.</p><div class="ex">A named person signs off AI-drafted proposals.</div></div>
+  <div class="card y"><h3>🔒 Privacy protection</h3><p>Safeguard data.</p><div class="ex">No guest lists in public AI tools.</div></div>
+ </div>
+ <div class="card n" style="margin-top:16px"><h3>In Singapore</h3><p>PDPA (personal data) · IMDA's Model AI Governance Framework · see the "CHATGPT hacking incident" post on the Padlet for a real case of why privacy matters.</p></div>
+</section>
+
+<section class="slide" data-title="Activity 4 · 1-page plan" data-timer="10">
+ <span class="tag">Activity 4 · Groups · 10 min</span>
+ <h2>Activity 4: the 1-page integration plan</h2>
+ <div class="timer"></div>
+ <p>Take your Activity 3 opportunity through steps 4 and 5:</p>
+ <div class="prompt"><button class="copy">Copy</button>Create a one-page AI integration plan for The Bencoolen's <span class="hl">[solution]</span>.
+Structure it under these 5 considerations: Strategic alignment, Data management, Technology setup, People and culture, Governance and ethics.
+Then add: 3 KPIs to measure success, the ethical risks under Transparency, Fairness, Accountability and Privacy, and a small pilot experiment we can run in 30 days (the Learn step).
+Format: a table plus bullet points, max 1 page.</div>
+ <div class="post">Add the plan to your "Opportunity Docs" post</div>
+</section>
+
+<section class="slide" data-title="Checkpoint 3">
+ <span class="tag">✅ Checkpoint 3</span>
+ <h2>Checkpoint 3</h2>
+ <div class="q"><span class="hint">click to reveal</span><div class="qq">List the 5 digital frameworks (considerations) for AI integration.</div><div class="a">Strategic alignment · Data management · Technology setup · People and culture · Governance and ethics</div></div>
+ <div class="q"><span class="hint">click to reveal</span><div class="qq">What are the 3 best practices for using Generative AI?</div><div class="a">Strategic implementation (align with objectives) · Prioritize innovation areas (focus on value) · Foster innovation culture (products, services, workflows)</div></div>
+ <div class="q"><span class="hint">click to reveal</span><div class="qq">Name the 4 ethical guidelines and what each means.</div><div class="a">Transparency: explain decisions · Fairness: avoid bias · Accountability: assign responsibility · Privacy protection: safeguard data</div></div>
+</section>
+
+<!-- ================= REVISION ================= -->
+<section class="slide divider" data-sec="Revision" data-title="Revision">
+ <div class="in">
+  <span class="tag">15:55 · before the assessment</span>
+  <h1>Revision</h1>
+  <p class="lead">Six things to know cold. Test each other in pairs.</p>
+ </div>
+</section>
+
+<section class="slide" data-title="Revision · rapid fire">
+ <span class="tag">🎯 Revision · rapid fire</span>
+ <h2>Rapid fire: say it before you click</h2>
+ <div class="q"><span class="hint">reveal</span><div class="qq">Gen AI applications (5)</div><div class="a">Text generation · Image creation · Code writing · Summarization · Translation</div></div>
+ <div class="q"><span class="hint">reveal</span><div class="qq">Business benefits of AI innovation (5) + an example each</div><div class="a">Enhance product features (Tesla Autopilot) · Optimize internal operations (Amazon warehouse robots) · Improve decision-making (market and risk analysis) · Create new products (personalised fashion) · Free workers for creativity (chatbots handle routine)</div></div>
+ <div class="q"><span class="hint">reveal</span><div class="qq">AI Innovation Action Plan (5 steps)</div><div class="a">Identify: opportunities and challenges · Associate: brainstorm along the user journey · Innovate: storyboard · Integrate: plan across the 5 considerations · Learn: experiment and iterate</div></div>
+ <div class="q"><span class="hint">reveal</span><div class="qq">Digital frameworks for AI integration (5)</div><div class="a">Strategic alignment · Data management · Technology setup · People and culture · Governance and ethics</div></div>
+ <div class="q"><span class="hint">reveal</span><div class="qq">Best practices for using Gen AI (3)</div><div class="a">Strategic implementation: align with objectives · Prioritize innovation areas: focus on value · Foster innovation culture: products, services, workflows</div></div>
+ <div class="q"><span class="hint">reveal</span><div class="qq">Ethical guidelines (4)</div><div class="a">Transparency: explain decisions · Fairness: avoid bias · Accountability: assign responsibility · Privacy protection: safeguard data</div></div>
+ <div class="notes">Content matches Revision_AIBM.pdf on the Padlet exactly. Pairs: one covers the answers, the other recites. Then swap.</div>
+</section>
+
+<section class="slide" data-title="Revision · apply it">
+ <span class="tag">🎯 Revision · apply</span>
+ <h2>Apply it to a scenario</h2>
+ <div class="card n"><p>The Bencoolen wants to use AI to draft event proposals automatically from client calls.</p></div>
+ <div class="q" style="margin-top:12px"><span class="hint">reveal</span><div class="qq">Which business benefit(s) does this deliver?</div><div class="a">Free workers for creativity (sales staff spend less time on admin); Optimize internal operations (faster, more consistent proposals).</div></div>
+ <div class="q"><span class="hint">reveal</span><div class="qq">Which Gen AI applications does it use?</div><div class="a">Summarization (call notes) + Text generation (the proposal), and possibly Translation for overseas clients.</div></div>
+ <div class="q"><span class="hint">reveal</span><div class="qq">Name one consideration under Data management and one under Governance &amp; ethics.</div><div class="a">Data: call recordings must be accurate and PDPA-compliant with consent. Governance: a named staff member reviews each proposal before it's sent (Accountability).</div></div>
+ <div class="q"><span class="hint">reveal</span><div class="qq">How would you apply the "Learn" step?</div><div class="a">Pilot it with one sales person for 30 days, compare proposal turnaround time and win rate, then iterate.</div></div>
+</section>
+
+<section class="slide" data-title="Website showcase" data-timer="6">
+ <span class="tag">Showcase · 6 min</span>
+ <h2>60-second website showcase</h2>
+ <div class="timer"></div>
+ <p class="lead">Two groups, 60 seconds each: your site, your best prompt, and one thing the competitor research changed.</p>
+ <p>Everyone else: react on the Padlet "My Website" section ❤️</p>
+</section>
+
+<section class="slide" data-title="Assessment briefing">
+ <span class="tag">16:20</span>
+ <h2>Written assessment briefing</h2>
+ <div class="grid g2">
+  <div class="card y"><h3>Starts at 4:30 pm</h3><p>Close all AI tools and browser tabs unless your trainer says otherwise.</p></div>
+  <div class="card y"><h3>How to submit</h3><p>Follow your trainer's instructions for the written assessment.</p></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h3>You've got this</h3><p>Everything assessed was covered by the 🎯 slides and the three checkpoints. Use the rapid-fire slide for one last look.</p></div>
+ <div class="notes">Fill in the exact rules (time allowed, open/closed book, file or paper, where to submit) verbally or edit this slide.</div>
+</section>
+
+<section class="slide divider" data-title="Thank you">
+ <div class="in">
+  <span class="tag">Iconic Locations · The Bencoolen</span>
+  <h1>Thank you!</h1>
+  <p class="lead">Keep your habits, your notebook and your website. Keep experimenting: that's step 5.</p>
+  <p style="color:#cfd8ee">Padlet: <a style="color:#fff" class="padlet" target="_blank" rel="noopener">open Padlet ↗</a></p>
+ </div>
+</section>
+
+</main>
+<div class="navbtns"><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div>
+
+<script>
+const PADLET = "https://padlet.com/infotechsystems/travis-genai-for-business-with-iconic-locations-mvibqr6n4otwgeec";
+const slides = [...document.querySelectorAll("section.slide")];
+const params = new URLSearchParams(location.search);
+if (params.has("trainer")) document.body.classList.add("trainer");
+let cur = 0;
+
+// links
+document.getElementById("padletBtn").href = PADLET;
+document.querySelectorAll("a.padlet").forEach(a => a.href = PADLET);
+const deckUrl = location.href.split("#")[0].split("?")[0];
+document.querySelectorAll(".deckurl").forEach(e => e.textContent = deckUrl.startsWith("http") ? deckUrl.replace(/^https?:\/\//,"") : "(link shared by your trainer)");
+const qr = document.getElementById("qrImg");
+if (deckUrl.startsWith("http")) qr.src = "https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=0&data=" + encodeURIComponent(deckUrl);
+else qr.parentElement.style.display = "none";
+
+// menu
+const menu = document.getElementById("menu");
+slides.forEach((s, i) => {
+  if (s.dataset.sec) { const h = document.createElement("a"); h.className = "sec"; h.textContent = s.dataset.sec; h.href = "#" + (i + 1); menu.appendChild(h); }
+  const a = document.createElement("a"); a.textContent = (i + 1) + ". " + (s.dataset.title || "Slide"); a.href = "#" + (i + 1); a.dataset.i = i; menu.appendChild(a);
+});
+document.getElementById("menuBtn").onclick = () => menu.classList.toggle("open");
+menu.addEventListener("click", e => { if (e.target.tagName === "A") menu.classList.remove("open"); });
+
+function show(i) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, j) => s.classList.toggle("on", j === cur));
+  document.getElementById("count").textContent = (cur + 1) + " / " + slides.length;
+  document.getElementById("prog").style.width = ((cur + 1) / slides.length * 100) + "%";
+  menu.querySelectorAll("a[data-i]").forEach(a => a.classList.toggle("cur", +a.dataset.i === cur));
+  document.getElementById("main").scrollTop = 0;
+  if (location.hash !== "#" + (cur + 1)) { try { history.replaceState(null, "", "#" + (cur + 1)); } catch (e) {} }
+}
+function fromHash() { const n = parseInt(location.hash.slice(1)); show(isNaN(n) ? 0 : n - 1); }
+window.addEventListener("hashchange", fromHash);
+document.getElementById("prev").onclick = () => show(cur - 1);
+document.getElementById("next").onclick = () => show(cur + 1);
+document.addEventListener("keydown", e => {
+  if (e.target.closest("input,textarea")) return;
+  if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+  if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  if (e.key === "Home") show(0);
+  if (e.key === "End") show(slides.length - 1);
+  if (e.key === "t" || e.key === "T") document.body.classList.toggle("trainer");
+});
+// swipe
+let tx = null;
+document.addEventListener("touchstart", e => tx = e.touches[0].clientX, {passive: true});
+document.addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 70) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+
+// copy buttons
+document.querySelectorAll(".prompt .copy").forEach(b => b.addEventListener("click", async e => {
+  e.stopPropagation();
+  const box = b.parentElement.cloneNode(true); box.querySelector(".copy").remove();
+  const text = box.innerText.trim();
+  try { await navigator.clipboard.writeText(text); }
+  catch { const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+  b.textContent = "Copied ✓"; b.classList.add("done"); setTimeout(() => { b.textContent = "Copy"; b.classList.remove("done"); }, 1600);
+}));
+
+// reveal
+document.querySelectorAll(".q").forEach(q => q.addEventListener("click", () => q.classList.toggle("open")));
+
+// timers
+slides.forEach(s => {
+  const el = s.querySelector(".timer"); if (!el || !s.dataset.timer) return;
+  const total = +s.dataset.timer * 60; let left = total, iv = null;
+  el.innerHTML = '<span>⏱</span><span class="t"></span><button class="go">Start</button><button class="ghost rs">Reset</button>';
+  const t = el.querySelector(".t"), go = el.querySelector(".go");
+  const draw = () => { const m = Math.floor(Math.abs(left) / 60), sec = Math.abs(left) % 60; t.textContent = (left < 0 ? "-" : "") + m + ":" + String(sec).padStart(2, "0"); el.classList.toggle("end", left <= 0); };
+  go.onclick = () => { if (iv) { clearInterval(iv); iv = null; go.textContent = "Start"; } else { iv = setInterval(() => { left--; draw(); }, 1000); go.textContent = "Pause"; } };
+  el.querySelector(".rs").onclick = () => { clearInterval(iv); iv = null; left = total; go.textContent = "Start"; draw(); };
+  draw();
+});
+
+fromHash();
+</script>
+</body>
+</html>
